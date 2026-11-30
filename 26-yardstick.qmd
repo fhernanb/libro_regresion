@@ -20,14 +20,14 @@ Antes de revisar cada métrica en detalle, conviene comprender las reglas de dis
 
 2. **Convención de signo para el error:**
    en `yardstick`, el error residual se define sistemáticamente como:
-   $$e_i = y_i - \hat{y}_i = \text{truth}_i - \text{estimate}_i$$
+   $$e_i = y_i - \hat{y}_i = \text{truth}_i - \text{estimate}_i,$$
    donde $y_i$ representa el valor real observado ($\text{truth}_i$) y $\hat{y}_i$ el valor predicho por el modelo ($\text{estimate}_i$). Un error positivo indica **subestimación** ($y_i > \hat{y}_i$), mientras que un error negativo indica **sobreestimación** ($y_i < \hat{y}_i$).
 
 3. **Dirección de optimización:**
    cada métrica tiene asociada una dirección clara:
-   * **Minimizar (`minimize`):** Valores cercanos a $0$ indican mejor ajuste (por ejemplo, `rmse()`, `mae()`).
-   * **Maximizar (`maximize`):** Valores altos (cercanos a $1$ o $\infty$, según el rango) indican mejor desempeño (por ejemplo, `rsq()`, `ccc()`).
-   * **Cero (`zero`):** El valor óptimo es exactamente $0$, pero puede tomar valores positivos o negativos (métricas de sesgo como `msd()` y `mpe()`).
+   * **Minimizar:** Valores cercanos a $0$ indican mejor ajuste (por ejemplo, `rmse()`, `mae()`).
+   * **Maximizar:** Valores altos (cercanos a $1$ o $\infty$, según el rango) indican mejor desempeño (por ejemplo, `rsq()`, `ccc()`).
+   * **Cero:** El valor óptimo es exactamente $0$, pero puede tomar valores positivos o negativos (métricas de sesgo como `msd()` y `mpe()`).
 
 4. **Soporte nativo para grupos y ponderaciones:**
    si se pasa un `data.frame` agrupado mediante `dplyr::group_by()` (por ejemplo, por pliegues de validación cruzada o por modelos candidatos), `yardstick` calcula la métrica de forma independiente para cada grupo. Además, todas las métricas numéricas admiten el argumento `case_weights` para incorporar pesos muestrales o de frecuencia.
@@ -47,7 +47,7 @@ library(ggplot2)
 
 ## Catálogo completo de métricas de regresión en `yardstick` {.unnumbered}
 
-A la versión `1.5.0` de `yardstick`, existen **19 métricas numéricas** orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:
+A la versión `1.5.0` de `yardstick`, existen varias orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:
 
 ```{r}
 #| label: listar-metricas
@@ -236,9 +236,25 @@ Este grupo evalúa qué tan bien las predicciones reproducen la variabilidad, la
 | `poisson_log_loss()` | Pérdida logarítmica Poisson | Minimizar | $[0, \infty)$ | Regresión de conteos ($y_i \in \mathbb{Z}_{\ge 0}$). |
 | `gini_coef()` | Coeficiente de Gini normalizado | Maximizar | $[-1, 1]$ | Capacidad de ordenamiento (riesgo/seguros). |
 
----
+
 
 ## Ejemplos prácticos con R {.unnumbered}
+
+### Ejemplo 0: Cálculo de métricas con vectores {.unnumbered}
+
+Se ajustó un modelo de regresión en el cual la variable respuesta verdadera tenía los siguientes valores $Y$ de 15, 19, 20, 13 y 14. El modelo de regresión ajustado generó los siguientes valores estimados $\hat{Y}$ de 16, 19, 21, 14 y 13. Calcular el mse, mape y rsq para el modelo ajustado.
+
+Lo primero que debemos hacer es construir los dos vectores con la información y luego usar las métricas de interés `xxx_vec` para poderlas usar con los vectores creados. El código completo es el siguiente:
+
+```{r}
+y_obs <- c(15, 19, 20, 13, 14)
+y_hat <- c(16, 19, 21, 14, 13)
+
+mse_vec(truth=y_obs, estimate=y_hat)
+mape_vec(truth=y_obs, estimate=y_hat)
+rsq_vec(truth=y_obs, estimate=y_hat)
+```
+
 
 ### Ejemplo 1: Uso básico e interfaz vectorial vs. tabla {.unnumbered}
 
