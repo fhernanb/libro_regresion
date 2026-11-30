@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -355,8 +374,8 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#filosofía-y-estructura-del-paquete-yardstick" id="toc-filosofía-y-estructura-del-paquete-yardstick" class="nav-link active" data-scroll-target="#filosofía-y-estructura-del-paquete-yardstick">Filosofía y estructura del paquete <code>yardstick</code></a></li>
-  <li><a href="#catálogo-completo-de-métricas-de-regresión-en-yardstick" id="toc-catálogo-completo-de-métricas-de-regresión-en-yardstick" class="nav-link" data-scroll-target="#catálogo-completo-de-métricas-de-regresión-en-yardstick">Catálogo completo de métricas de regresión en <code>yardstick</code></a>
+  <li><a href="#filosofía-y-estructura-del-paquete-yardstick" id="toc-filosofía-y-estructura-del-paquete-yardstick" class="nav-link active" data-scroll-target="#filosofía-y-estructura-del-paquete-yardstick">Filosofía y estructura del paquete <strong>yardstick</strong></a></li>
+  <li><a href="#catálogo-completo-de-métricas-de-regresión-en-yardstick" id="toc-catálogo-completo-de-métricas-de-regresión-en-yardstick" class="nav-link" data-scroll-target="#catálogo-completo-de-métricas-de-regresión-en-yardstick">Catálogo completo de métricas de regresión en <strong>yardstick</strong></a>
   <ul class="collapse">
   <li><a href="#métricas-de-error-en-las-unidades-de-la-variable-respuesta" id="toc-métricas-de-error-en-las-unidades-de-la-variable-respuesta" class="nav-link" data-scroll-target="#métricas-de-error-en-las-unidades-de-la-variable-respuesta">1. Métricas de error en las unidades de la variable respuesta</a></li>
   <li><a href="#métricas-de-error-relativo-porcentual-y-escalado" id="toc-métricas-de-error-relativo-porcentual-y-escalado" class="nav-link" data-scroll-target="#métricas-de-error-relativo-porcentual-y-escalado">2. Métricas de error relativo, porcentual y escalado</a></li>
@@ -367,13 +386,14 @@ window.Quarto = {
   <li><a href="#tabla-resumen-de-referencia-rápida" id="toc-tabla-resumen-de-referencia-rápida" class="nav-link" data-scroll-target="#tabla-resumen-de-referencia-rápida">Tabla resumen de referencia rápida</a></li>
   <li><a href="#ejemplos-prácticos-con-r" id="toc-ejemplos-prácticos-con-r" class="nav-link" data-scroll-target="#ejemplos-prácticos-con-r">Ejemplos prácticos con R</a>
   <ul class="collapse">
-  <li><a href="#ejemplo-0-cálculo-de-métricas-con-vectores" id="toc-ejemplo-0-cálculo-de-métricas-con-vectores" class="nav-link" data-scroll-target="#ejemplo-0-cálculo-de-métricas-con-vectores">Ejemplo 0: Cálculo de métricas con vectores</a></li>
-  <li><a href="#ejemplo-1-uso-básico-e-interfaz-vectorial-vs.-tabla" id="toc-ejemplo-1-uso-básico-e-interfaz-vectorial-vs.-tabla" class="nav-link" data-scroll-target="#ejemplo-1-uso-básico-e-interfaz-vectorial-vs.-tabla">Ejemplo 1: Uso básico e interfaz vectorial vs.&nbsp;tabla</a></li>
-  <li><a href="#ejemplo-2-diferencia-crítica-entre-rsq-rsq_trad-y-ccc" id="toc-ejemplo-2-diferencia-crítica-entre-rsq-rsq_trad-y-ccc" class="nav-link" data-scroll-target="#ejemplo-2-diferencia-crítica-entre-rsq-rsq_trad-y-ccc">Ejemplo 2: Diferencia crítica entre <code>rsq()</code>, <code>rsq_trad()</code> y <code>ccc()</code></a></li>
-  <li><a href="#ejemplo-3-combinando-métricas-con-metrics-y-metric_set" id="toc-ejemplo-3-combinando-métricas-con-metrics-y-metric_set" class="nav-link" data-scroll-target="#ejemplo-3-combinando-métricas-con-metrics-y-metric_set">Ejemplo 3: Combinando métricas con <code>metrics()</code> y <code>metric_set()</code></a></li>
-  <li><a href="#ejemplo-4-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak" id="toc-ejemplo-4-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak" class="nav-link" data-scroll-target="#ejemplo-4-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak">Ejemplo 4: Ajuste de hiperparámetros en métricas con <code>metric_tweak()</code></a></li>
-  <li><a href="#ejemplo-5-comparación-simultánea-de-múltiples-modelos-de-regresión" id="toc-ejemplo-5-comparación-simultánea-de-múltiples-modelos-de-regresión" class="nav-link" data-scroll-target="#ejemplo-5-comparación-simultánea-de-múltiples-modelos-de-regresión">Ejemplo 5: Comparación simultánea de múltiples modelos de regresión</a></li>
-  <li><a href="#ejemplo-6-métricas-especializadas-conteos-y-ordenamiento" id="toc-ejemplo-6-métricas-especializadas-conteos-y-ordenamiento" class="nav-link" data-scroll-target="#ejemplo-6-métricas-especializadas-conteos-y-ordenamiento">Ejemplo 6: Métricas especializadas (conteos y ordenamiento)</a></li>
+  <li><a href="#ejemplo-1-cálculo-de-métricas-con-vectores" id="toc-ejemplo-1-cálculo-de-métricas-con-vectores" class="nav-link" data-scroll-target="#ejemplo-1-cálculo-de-métricas-con-vectores">Ejemplo 1: Cálculo de métricas con vectores</a></li>
+  <li><a href="#ejemplo-2-cálculo-de-métricas-con-tablas" id="toc-ejemplo-2-cálculo-de-métricas-con-tablas" class="nav-link" data-scroll-target="#ejemplo-2-cálculo-de-métricas-con-tablas">Ejemplo 2: Cálculo de métricas con tablas</a></li>
+  <li><a href="#ejemplo-3-uso-básico-e-interfaz-vectorial-vs.-tabla" id="toc-ejemplo-3-uso-básico-e-interfaz-vectorial-vs.-tabla" class="nav-link" data-scroll-target="#ejemplo-3-uso-básico-e-interfaz-vectorial-vs.-tabla">Ejemplo 3: Uso básico e interfaz vectorial vs.&nbsp;tabla</a></li>
+  <li><a href="#ejemplo-4-diferencia-crítica-entre-rsq-rsq_trad-y-ccc" id="toc-ejemplo-4-diferencia-crítica-entre-rsq-rsq_trad-y-ccc" class="nav-link" data-scroll-target="#ejemplo-4-diferencia-crítica-entre-rsq-rsq_trad-y-ccc">Ejemplo 4: Diferencia crítica entre <code>rsq()</code>, <code>rsq_trad()</code> y <code>ccc()</code></a></li>
+  <li><a href="#ejemplo-5-combinando-métricas-con-metrics-y-metric_set" id="toc-ejemplo-5-combinando-métricas-con-metrics-y-metric_set" class="nav-link" data-scroll-target="#ejemplo-5-combinando-métricas-con-metrics-y-metric_set">Ejemplo 5: Combinando métricas con <code>metrics()</code> y <code>metric_set()</code></a></li>
+  <li><a href="#ejemplo-6-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak" id="toc-ejemplo-6-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak" class="nav-link" data-scroll-target="#ejemplo-6-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak">Ejemplo 6: Ajuste de hiperparámetros en métricas con <code>metric_tweak()</code></a></li>
+  <li><a href="#ejemplo-7-comparación-simultánea-de-múltiples-modelos-de-regresión" id="toc-ejemplo-7-comparación-simultánea-de-múltiples-modelos-de-regresión" class="nav-link" data-scroll-target="#ejemplo-7-comparación-simultánea-de-múltiples-modelos-de-regresión">Ejemplo 7: Comparación simultánea de múltiples modelos de regresión</a></li>
+  <li><a href="#ejemplo-8-métricas-especializadas-conteos-y-ordenamiento" id="toc-ejemplo-8-métricas-especializadas-conteos-y-ordenamiento" class="nav-link" data-scroll-target="#ejemplo-8-métricas-especializadas-conteos-y-ordenamiento">Ejemplo 8: Métricas especializadas (conteos y ordenamiento)</a></li>
   </ul></li>
   <li><a href="#recomendaciones-prácticas-para-elegir-métricas" id="toc-recomendaciones-prácticas-para-elegir-métricas" class="nav-link" data-scroll-target="#recomendaciones-prácticas-para-elegir-métricas">Recomendaciones prácticas para elegir métricas</a></li>
   </ul>
@@ -405,24 +425,24 @@ window.Quarto = {
 <p align="center">
 </p><p><img src="images/yardstick.png" width="200"></p>
 <p></p>
-<p>En el ecosistema <code>tidymodels</code> de R, el paquete <strong><code>yardstick</code></strong> proporciona una interfaz unificada, coherente y basada en los principios de datos ordenados (<em>tidy data</em>) para calcular métricas de desempeño de modelos. En este capítulo nos enfocaremos exclusivamente en las <strong>métricas numéricas</strong> diseñadas para evaluar modelos de regresión, dejando de lado las métricas de clasificación.</p>
+<p>En el ecosistema <code>tidymodels</code> de R, el paquete <strong>yardstick</strong> de <span class="citation" data-cites="R-yardstick">Kuhn et al. (<a href="references.html#ref-R-yardstick" role="doc-biblioref">2026</a>)</span>. proporciona una interfaz unificada, coherente y basada en los principios de datos ordenados (<em>tidy data</em>) para calcular métricas de desempeño de modelos. En este capítulo nos enfocaremos exclusivamente en las <strong>métricas numéricas</strong> diseñadas para evaluar modelos de regresión, dejando de lado las métricas de clasificación.</p>
 <section id="filosofía-y-estructura-del-paquete-yardstick" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="filosofía-y-estructura-del-paquete-yardstick">Filosofía y estructura del paquete <code>yardstick</code></h2>
-<p>Antes de revisar cada métrica en detalle, conviene comprender las reglas de diseño que gobiernan todas las funciones de <code>yardstick</code>:</p>
+<h2 class="unnumbered anchored" data-anchor-id="filosofía-y-estructura-del-paquete-yardstick">Filosofía y estructura del paquete <strong>yardstick</strong></h2>
+<p>Antes de revisar cada métrica en detalle, conviene comprender las reglas de diseño que gobiernan todas las funciones de <strong>yardstick</strong>:</p>
 <ol type="1">
 <li><p><strong>Dos interfaces por cada métrica:</strong></p>
 <ul>
 <li><strong>Interfaz de tabla (<code>metrica(data, truth, estimate, ...)</code>):</strong> recibe un <code>data.frame</code> o <code>tibble</code> como primer argumento y los nombres sin comillas (<em>unquoted</em>) de las columnas correspondientes a los valores reales (<code>truth</code>) y los valores predichos (<code>estimate</code>). Siempre devuelve un <code>tibble</code> con tres columnas: <code>.metric</code> (nombre de la métrica), <code>.estimator</code> (tipo de estimador, usualmente <code>"standard"</code>) y <code>.estimate</code> (valor numérico calculado).</li>
 <li><strong>Interfaz de vectores (<code>metrica_vec(truth, estimate, ...)</code>):</strong> recibe directamente dos vectores numéricos y devuelve un único valor escalar (<code>numeric</code>). Resulta útil dentro de funciones personalizadas o cálculos rápidos fuera de un flujo <code>dplyr</code>.</li>
 </ul></li>
-<li><p><strong>Convención de signo para el error:</strong> en <code>yardstick</code>, el error residual se define sistemáticamente como: <span class="math display">\[e_i = y_i - \hat{y}_i = \text{truth}_i - \text{estimate}_i,\]</span> donde <span class="math inline">\(y_i\)</span> representa el valor real observado (<span class="math inline">\(\text{truth}_i\)</span>) y <span class="math inline">\(\hat{y}_i\)</span> el valor predicho por el modelo (<span class="math inline">\(\text{estimate}_i\)</span>). Un error positivo indica <strong>subestimación</strong> (<span class="math inline">\(y_i &gt; \hat{y}_i\)</span>), mientras que un error negativo indica <strong>sobreestimación</strong> (<span class="math inline">\(y_i &lt; \hat{y}_i\)</span>).</p></li>
+<li><p><strong>Convención de signo para el error:</strong> en <strong>yardstick</strong>, el error residual se define sistemáticamente como: <span class="math display">\[e_i = y_i - \hat{y}_i = \text{truth}_i - \text{estimate}_i,\]</span> donde <span class="math inline">\(y_i\)</span> representa el valor real observado (<span class="math inline">\(\text{truth}_i\)</span>) y <span class="math inline">\(\hat{y}_i\)</span> el valor predicho por el modelo (<span class="math inline">\(\text{estimate}_i\)</span>). Un error positivo indica <strong>subestimación</strong> (<span class="math inline">\(y_i &gt; \hat{y}_i\)</span>), mientras que un error negativo indica <strong>sobreestimación</strong> (<span class="math inline">\(y_i &lt; \hat{y}_i\)</span>).</p></li>
 <li><p><strong>Dirección de optimización:</strong> cada métrica tiene asociada una dirección clara:</p>
 <ul>
 <li><strong>Minimizar:</strong> Valores cercanos a <span class="math inline">\(0\)</span> indican mejor ajuste (por ejemplo, <code>rmse()</code>, <code>mae()</code>).</li>
 <li><strong>Maximizar:</strong> Valores altos (cercanos a <span class="math inline">\(1\)</span> o <span class="math inline">\(\infty\)</span>, según el rango) indican mejor desempeño (por ejemplo, <code>rsq()</code>, <code>ccc()</code>).</li>
 <li><strong>Cero:</strong> El valor óptimo es exactamente <span class="math inline">\(0\)</span>, pero puede tomar valores positivos o negativos (métricas de sesgo como <code>msd()</code> y <code>mpe()</code>).</li>
 </ul></li>
-<li><p><strong>Soporte nativo para grupos y ponderaciones:</strong> si se pasa un <code>data.frame</code> agrupado mediante <code>dplyr::group_by()</code> (por ejemplo, por pliegues de validación cruzada o por modelos candidatos), <code>yardstick</code> calcula la métrica de forma independiente para cada grupo. Además, todas las métricas numéricas admiten el argumento <code>case_weights</code> para incorporar pesos muestrales o de frecuencia.</p></li>
+<li><p><strong>Soporte nativo para grupos y ponderaciones:</strong> si se pasa un <code>data.frame</code> agrupado mediante <code>dplyr::group_by()</code> (por ejemplo, por pliegues de validación cruzada o por modelos candidatos), <strong>yardstick</strong> calcula la métrica de forma independiente para cada grupo. Además, todas las métricas numéricas admiten el argumento <code>case_weights</code> para incorporar pesos muestrales o de frecuencia.</p></li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(yardstick)</span>
@@ -433,8 +453,8 @@ window.Quarto = {
 <hr>
 </section>
 <section id="catálogo-completo-de-métricas-de-regresión-en-yardstick" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="catálogo-completo-de-métricas-de-regresión-en-yardstick">Catálogo completo de métricas de regresión en <code>yardstick</code></h2>
-<p>A la versión <code>1.5.0</code> de <code>yardstick</code>, existen varias orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:</p>
+<h2 class="unnumbered anchored" data-anchor-id="catálogo-completo-de-métricas-de-regresión-en-yardstick">Catálogo completo de métricas de regresión en <strong>yardstick</strong></h2>
+<p>A la versión <code>1.5.0</code> de <strong>yardstick</strong>, existen varias orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_metrics</span>(<span class="st">"numeric"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -507,7 +527,7 @@ window.Quarto = {
 <ul>
 <li><strong>Dirección:</strong> Minimizar | <strong>Rango:</strong> <span class="math inline">\([0, \infty)\)</span> | <strong>Óptimo:</strong> <span class="math inline">\(0\)</span></li>
 <li><strong>Fórmula:</strong> <span class="math display">\[\text{MAPE} = \frac{100}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right|\]</span></li>
-<li><strong>Interpretación:</strong> Expresa el error absoluto como un porcentaje del valor real. Note que <code>yardstick</code> multiplica por <span class="math inline">\(100\)</span>, por lo que un resultado de <code>12.5</code> significa un error promedio del <span class="math inline">\(12.5\%\)</span>.</li>
+<li><strong>Interpretación:</strong> Expresa el error absoluto como un porcentaje del valor real. Note que <strong>yardstick</strong> multiplica por <span class="math inline">\(100\)</span>, por lo que un resultado de <code>12.5</code> significa un error promedio del <span class="math inline">\(12.5\%\)</span>.</li>
 <li><strong>Precaución:</strong> Si algún valor observado es exactamente cero (<span class="math inline">\(y_i = 0\)</span>), el cociente se indefine y la función devuelve <code>Inf</code> o <code>NaN</code>. Además, penaliza más fuertemente las sobreestimaciones cuando <span class="math inline">\(y_i\)</span> es pequeño.</li>
 </ul>
 </section>
@@ -806,15 +826,17 @@ window.Quarto = {
 </section>
 <section id="ejemplos-prácticos-con-r" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ejemplos-prácticos-con-r">Ejemplos prácticos con R</h2>
-<section id="ejemplo-0-cálculo-de-métricas-con-vectores" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-0-cálculo-de-métricas-con-vectores">Ejemplo 0: Cálculo de métricas con vectores</h3>
-<p>Se ajustó un modelo de regresión en el cual la variable respuesta verdadera tenía los siguientes valores <span class="math inline">\(Y\)</span> 15, 19, 20, 13 y 14. El modelo de regresión ajustado generó los siguientes valores estimados <span class="math inline">\(\hat{Y}\)</span> 16, 19, 21, 14 y 13. Calcular el mse, mape y rsq para el modelo ajustado.</p>
+<p>En esta sección se muestran varios ejemplos de cómo utilizar las funciones del paquete <strong>yardstick</strong> de <span class="citation" data-cites="R-yardstick">Kuhn et al. (<a href="references.html#ref-R-yardstick" role="doc-biblioref">2026</a>)</span>.</p>
+<section id="ejemplo-1-cálculo-de-métricas-con-vectores" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-1-cálculo-de-métricas-con-vectores">Ejemplo 1: Cálculo de métricas con vectores</h3>
+<p>Se ajustó un modelo de regresión en el cual la variable respuesta verdadera tenía los siguientes valores <span class="math inline">\(Y\)</span> de 15, 19, 20, 13 y 14. El modelo de regresión ajustado generó los siguientes valores estimados <span class="math inline">\(\hat{Y}\)</span> de 16, 19, 21, 14 y 13. Calcular el mse, mape y rsq para el modelo ajustado.</p>
 <p>Lo primero que debemos hacer es construir los dos vectores con la información y luego usar las métricas de interés <code>xxx_vec</code> para poderlas usar con los vectores creados. El código completo es el siguiente:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>y_obs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">20</span>, <span class="dv">13</span>, <span class="dv">14</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>y_hat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">14</span>, <span class="dv">13</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mse_vec</span>(<span class="at">truth=</span>y_obs, <span class="at">estimate=</span>y_hat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(yardstick)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>y_obs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">20</span>, <span class="dv">13</span>, <span class="dv">14</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>y_hat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">14</span>, <span class="dv">13</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mse_vec</span>(<span class="at">truth=</span>y_obs, <span class="at">estimate=</span>y_hat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.8</code></pre>
 </div>
@@ -828,26 +850,100 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="ejemplo-1-uso-básico-e-interfaz-vectorial-vs.-tabla" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-1-uso-básico-e-interfaz-vectorial-vs.-tabla">Ejemplo 1: Uso básico e interfaz vectorial vs.&nbsp;tabla</h3>
-<p>Para ilustrar el funcionamiento básico de <code>yardstick</code>, utilizaremos el conjunto de datos <code>mtcars</code>, dividiéndolo en un conjunto de entrenamiento (70%) y uno de prueba (30%) para predecir el rendimiento de combustible (<code>mpg</code>).</p>
+<section id="ejemplo-2-cálculo-de-métricas-con-tablas" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-2-cálculo-de-métricas-con-tablas">Ejemplo 2: Cálculo de métricas con tablas</h3>
+<p>Como ilustración vamos a usar los datos del ejemplo 3.1 del libro de <span class="citation" data-cites="mpv06">Montgomery (<a href="references.html#ref-mpv06" role="doc-biblioref">2006</a>)</span>. En el ejemplo 3.1 los autores ajustaron un modelo de regresión lineal múltiple para explicar el <strong>Tiempo</strong> necesario para que un trabajador haga el mantenimiento y surta una máquina dispensadora de refrescos en función de las variables <strong>Número de Cajas</strong> y <strong>Distancia</strong>. Vamos a ajustar el mismo modelo y luego vamos a calcular las métricas de desempeño rmse, rmse relativo y msd.</p>
+<p align="center">
+</p><p><img src="images/ilustracion_refrescos.png" width="400"></p>
+<p></p>
+<p>Lo primero que debemos hacer es cargar la base de datos con el data frame, luego ajustar el modelo y almacenarlo en el objeto <code>mod</code> y por último vamos a crear un nuevo data frame <code>results</code> con la variable respuesta y los valores estimados <span class="math inline">\(\hat{Y}\)</span>. El código para hacer esto se muestra a continuación:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mtcars)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>idx_train <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">seq_len</span>(n), <span class="at">size =</span> <span class="fu">round</span>(<span class="fl">0.7</span> <span class="sc">*</span> n))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(yardstick)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MPV)</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>datos_train <span class="ot">&lt;-</span> mtcars[idx_train, ]</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>datos_test  <span class="ot">&lt;-</span> mtcars[<span class="sc">-</span>idx_train, ]</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajustamos un modelo de regresión lineal múltiple en entrenamiento</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>mod1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> cyl, <span class="at">data =</span> datos_train)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Generamos las predicciones en el conjunto de prueba</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>resultados_test <span class="ot">&lt;-</span> datos_test <span class="sc">|&gt;</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred_mod1 =</span> <span class="fu">predict</span>(mod1, <span class="at">newdata =</span> datos_test)) <span class="sc">|&gt;</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(mpg, pred_mod1)</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>resultados_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(softdrink) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"tiempo"</span>, <span class="st">"cantidad"</span>, <span class="st">"distancia"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(tiempo <span class="sc">~</span> cantidad <span class="sc">+</span> distancia, <span class="at">data=</span>softdrink)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Generamos las predicciones en el conjunto de prueba</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> softdrink <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">y_hat =</span> <span class="fu">predict</span>(mod)) <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(tiempo, y_hat)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>results <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  tiempo     y_hat
+1  16.68 21.708084
+2  11.50 10.353615
+3  12.03 12.079794
+4  14.88  9.955646
+5  13.75 14.194398
+6  18.11 18.399574</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>results <span class="sc">|&gt;</span> <span class="fu">class</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
+</div>
+</div>
+<p>Como el objeto <code>results</code> tiene los resultados y es un data frame, vamos a calcular las métricas usando las funciones respectivas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mse</span>(results, <span class="at">truth=</span>tiempo, <span class="at">estimate=</span>y_hat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  .metric .estimator .estimate
+  &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
+1 mse     standard        9.35</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rmse_relative</span>(results, <span class="at">truth=</span>tiempo, <span class="at">estimate=</span>y_hat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  .metric       .estimator .estimate
+  &lt;chr&gt;         &lt;chr&gt;          &lt;dbl&gt;
+1 rmse_relative standard      0.0429</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">msd</span>(results, <span class="at">truth=</span>tiempo, <span class="at">estimate=</span>y_hat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  .metric .estimator .estimate
+  &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
+1 msd     standard   -2.73e-16</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Note que en los ejemplos anteriores se usó la función <code>xxx_vec</code> y luego la función <code>xxx</code>. ¿A qué se debe esta diferencia?</p>
+</div>
+</div>
+</section>
+<section id="ejemplo-3-uso-básico-e-interfaz-vectorial-vs.-tabla" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-3-uso-básico-e-interfaz-vectorial-vs.-tabla">Ejemplo 3: Uso básico e interfaz vectorial vs.&nbsp;tabla</h3>
+<p>Para ilustrar el funcionamiento básico de <strong>yardstick</strong>, utilizaremos el conjunto de datos <code>mtcars</code>, dividiéndolo en un conjunto de entrenamiento (70%) y uno de prueba (30%) para predecir el rendimiento de combustible (<code>mpg</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mtcars)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>idx_train <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">seq_len</span>(n), <span class="at">size =</span> <span class="fu">round</span>(<span class="fl">0.7</span> <span class="sc">*</span> n))</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>datos_train <span class="ot">&lt;-</span> mtcars[idx_train, ]</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>datos_test  <span class="ot">&lt;-</span> mtcars[<span class="sc">-</span>idx_train, ]</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajustamos un modelo de regresión lineal múltiple en entrenamiento</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>mod1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> cyl, <span class="at">data =</span> datos_train)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Generamos las predicciones en el conjunto de prueba</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>resultados_test <span class="ot">&lt;-</span> datos_test <span class="sc">|&gt;</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred_mod1 =</span> <span class="fu">predict</span>(mod1, <span class="at">newdata =</span> datos_test)) <span class="sc">|&gt;</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(mpg, pred_mod1)</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>resultados_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                mpg pred_mod1
 Datsun 710     22.8  25.16403
@@ -864,50 +960,50 @@ Maserati Bora  15.0  16.29162</code></pre>
 </div>
 <p>Podemos calcular métricas individuales usando tanto la interfaz de <code>data.frame</code> como la interfaz vectorial (<code>_vec</code>):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interfaz de tabla (devuelve un tibble)</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rmse</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interfaz de tabla (devuelve un tibble)</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rmse</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   .metric .estimator .estimate
   &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
 1 rmse    standard        3.52</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mae</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mae</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   .metric .estimator .estimate
   &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
 1 mae     standard        2.80</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ccc</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ccc</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   .metric .estimator .estimate
   &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
 1 ccc     standard       0.797</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interfaz de vectores (devuelve un escalar numérico)</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rmse_vec</span>(<span class="at">truth =</span> resultados_test<span class="sc">$</span>mpg, <span class="at">estimate =</span> resultados_test<span class="sc">$</span>pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interfaz de vectores (devuelve un escalar numérico)</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rmse_vec</span>(<span class="at">truth =</span> resultados_test<span class="sc">$</span>mpg, <span class="at">estimate =</span> resultados_test<span class="sc">$</span>pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3.524025</code></pre>
 </div>
 </div>
 <hr>
 </section>
-<section id="ejemplo-2-diferencia-crítica-entre-rsq-rsq_trad-y-ccc" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-2-diferencia-crítica-entre-rsq-rsq_trad-y-ccc">Ejemplo 2: Diferencia crítica entre <code>rsq()</code>, <code>rsq_trad()</code> y <code>ccc()</code></h3>
+<section id="ejemplo-4-diferencia-crítica-entre-rsq-rsq_trad-y-ccc" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-4-diferencia-crítica-entre-rsq-rsq_trad-y-ccc">Ejemplo 4: Diferencia crítica entre <code>rsq()</code>, <code>rsq_trad()</code> y <code>ccc()</code></h3>
 <p>Uno de los errores más frecuentes al evaluar modelos de regresión es confundir la correlación lineal con la exactitud de las predicciones. Veamos qué ocurre cuando un modelo tiene un sesgo sistemático fuerte (por ejemplo, suma 15 millas por galón a todas las predicciones):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>resultados_sesgados <span class="ot">&lt;-</span> resultados_test <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred_sesgada =</span> pred_mod1 <span class="sc">+</span> <span class="dv">15</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparamos rsq, rsq_trad, ccc y msd sobre las predicciones sesgadas</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rsq</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada),</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rsq_trad</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada),</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ccc</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada),</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">msd</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada)</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>resultados_sesgados <span class="ot">&lt;-</span> resultados_test <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred_sesgada =</span> pred_mod1 <span class="sc">+</span> <span class="dv">15</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparamos rsq, rsq_trad, ccc y msd sobre las predicciones sesgadas</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rsq</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada),</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rsq_trad</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada),</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ccc</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada),</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">msd</span>(resultados_sesgados, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_sesgada)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   .metric  .estimator .estimate
@@ -921,16 +1017,16 @@ Maserati Bora  15.0  16.29162</code></pre>
 <p>Observe los resultados: * <code>rsq()</code> permanece idéntico al modelo original (cercano a <span class="math inline">\(0.85\)</span>), pues la correlación lineal no cambia al sumar una constante. * <code>rsq_trad()</code> se vuelve <strong>negativo</strong>, advirtiendo que las predicciones son peores que usar simplemente el promedio muestral de <code>mpg</code>. * <code>ccc()</code> cae drásticamente debido al alejamiento respecto a la recta identidad <span class="math inline">\(y = \hat{y}\)</span>. * <code>msd()</code> captura exactamente el sesgo introducido (cercano a <span class="math inline">\(-15\)</span>, indicando sobreestimación).</p>
 <hr>
 </section>
-<section id="ejemplo-3-combinando-métricas-con-metrics-y-metric_set" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-3-combinando-métricas-con-metrics-y-metric_set">Ejemplo 3: Combinando métricas con <code>metrics()</code> y <code>metric_set()</code></h3>
-<p>En la práctica, rara vez evaluamos un modelo con una sola métrica. <code>yardstick</code> ofrece dos herramientas principales para calcular múltiples métricas simultáneamente:</p>
+<section id="ejemplo-5-combinando-métricas-con-metrics-y-metric_set" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-5-combinando-métricas-con-metrics-y-metric_set">Ejemplo 5: Combinando métricas con <code>metrics()</code> y <code>metric_set()</code></h3>
+<p>En la práctica, rara vez evaluamos un modelo con una sola métrica. <strong>yardstick</strong> ofrece dos herramientas principales para calcular múltiples métricas simultáneamente:</p>
 <ol type="1">
 <li><code>metrics()</code>: Calcula un conjunto estándar por defecto. Cuando <code>truth</code> es numérico, calcula automáticamente <code>rmse()</code>, <code>rsq()</code> y <code>mae()</code>.</li>
 <li><code>metric_set()</code>: Permite construir una <strong>función personalizada</strong> que agrupa cualquier combinación de métricas numéricas.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Conjunto por defecto con metrics()</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">metrics</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Conjunto por defecto con metrics()</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">metrics</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 3
   .metric .estimator .estimate
@@ -939,11 +1035,11 @@ Maserati Bora  15.0  16.29162</code></pre>
 2 rsq     standard       0.871
 3 mae     standard       2.80 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Conjunto personalizado con metric_set()</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>mis_metricas <span class="ot">&lt;-</span> <span class="fu">metric_set</span>(rmse, mae, mape, msd, rsq_trad, ccc, rpiq)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># La nueva función se aplica exactamente igual que cualquier métrica individual</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mis_metricas</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Conjunto personalizado con metric_set()</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>mis_metricas <span class="ot">&lt;-</span> <span class="fu">metric_set</span>(rmse, mae, mape, msd, rsq_trad, ccc, rpiq)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co"># La nueva función se aplica exactamente igual que cualquier métrica individual</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mis_metricas</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 7 × 3
   .metric  .estimator .estimate
@@ -959,16 +1055,16 @@ Maserati Bora  15.0  16.29162</code></pre>
 </div>
 <hr>
 </section>
-<section id="ejemplo-4-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-4-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak">Ejemplo 4: Ajuste de hiperparámetros en métricas con <code>metric_tweak()</code></h3>
+<section id="ejemplo-6-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-6-ajuste-de-hiperparámetros-en-métricas-con-metric_tweak">Ejemplo 6: Ajuste de hiperparámetros en métricas con <code>metric_tweak()</code></h3>
 <p>Algunas métricas como <code>huber_loss()</code>, <code>huber_loss_pseudo()</code> o <code>mase()</code> poseen argumentos adicionales (como <code>delta</code> o <code>m</code>). Si deseamos incluirlas dentro de un <code>metric_set()</code> con un valor distinto al predeterminado, utilizamos <code>metric_tweak()</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creamos variantes de la pérdida de Huber con delta = 0.5 y delta = 2.5</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>huber_05 <span class="ot">&lt;-</span> <span class="fu">metric_tweak</span>(<span class="st">"huber_05"</span>, huber_loss, <span class="at">delta =</span> <span class="fl">0.5</span>)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>huber_25 <span class="ot">&lt;-</span> <span class="fu">metric_tweak</span>(<span class="st">"huber_25"</span>, huber_loss, <span class="at">delta =</span> <span class="fl">2.5</span>)</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>metricas_robustas <span class="ot">&lt;-</span> <span class="fu">metric_set</span>(rmse, mae, huber_loss, huber_05, huber_25)</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="fu">metricas_robustas</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creamos variantes de la pérdida de Huber con delta = 0.5 y delta = 2.5</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>huber_05 <span class="ot">&lt;-</span> <span class="fu">metric_tweak</span>(<span class="st">"huber_05"</span>, huber_loss, <span class="at">delta =</span> <span class="fl">0.5</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>huber_25 <span class="ot">&lt;-</span> <span class="fu">metric_tweak</span>(<span class="st">"huber_25"</span>, huber_loss, <span class="at">delta =</span> <span class="fl">2.5</span>)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>metricas_robustas <span class="ot">&lt;-</span> <span class="fu">metric_set</span>(rmse, mae, huber_loss, huber_05, huber_25)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="fu">metricas_robustas</span>(resultados_test, <span class="at">truth =</span> mpg, <span class="at">estimate =</span> pred_mod1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
   .metric    .estimator .estimate
@@ -982,37 +1078,37 @@ Maserati Bora  15.0  16.29162</code></pre>
 </div>
 <hr>
 </section>
-<section id="ejemplo-5-comparación-simultánea-de-múltiples-modelos-de-regresión" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-5-comparación-simultánea-de-múltiples-modelos-de-regresión">Ejemplo 5: Comparación simultánea de múltiples modelos de regresión</h3>
-<p>La verdadera potencia de <code>yardstick</code> se manifiesta cuando comparamos varios modelos candidatos de manera ordenada utilizando <code>tidyr::pivot_longer()</code> y <code>dplyr::group_by()</code>.</p>
+<section id="ejemplo-7-comparación-simultánea-de-múltiples-modelos-de-regresión" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-7-comparación-simultánea-de-múltiples-modelos-de-regresión">Ejemplo 7: Comparación simultánea de múltiples modelos de regresión</h3>
+<p>La verdadera potencia de <strong>yardstick</strong> se manifiesta cuando comparamos varios modelos candidatos de manera ordenada utilizando <code>tidyr::pivot_longer()</code> y <code>dplyr::group_by()</code>.</p>
 <p>Comparemos cuatro especificaciones distintas sobre los datos de prueba: * <strong>Modelo 1:</strong> Lineal aditivo (<code>wt + hp + cyl</code>). * <strong>Modelo 2:</strong> Polinomial de segundo grado en el peso (<code>poly(wt, 2) + hp</code>). * <strong>Modelo 3:</strong> Con transformación logarítmica en la respuesta (<code>log(mpg) ~ wt + hp</code>). * <strong>Modelo 4:</strong> Modelo nulo (solo intercepto).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>mod2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> <span class="fu">poly</span>(wt, <span class="dv">2</span>) <span class="sc">+</span> hp, <span class="at">data =</span> datos_train)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>mod3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(mpg) <span class="sc">~</span> wt <span class="sc">+</span> hp, <span class="at">data =</span> datos_train)</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>mod4 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> datos_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>mod2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> <span class="fu">poly</span>(wt, <span class="dv">2</span>) <span class="sc">+</span> hp, <span class="at">data =</span> datos_train)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>mod3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(mpg) <span class="sc">~</span> wt <span class="sc">+</span> hp, <span class="at">data =</span> datos_train)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>mod4 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> datos_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Para presentar los resultados en un formato tabular limpio ideal para un reporte o artículo científico, podemos pivotar la salida a formato ancho:</p>
 <hr>
 </section>
-<section id="ejemplo-6-métricas-especializadas-conteos-y-ordenamiento" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="ejemplo-6-métricas-especializadas-conteos-y-ordenamiento">Ejemplo 6: Métricas especializadas (conteos y ordenamiento)</h3>
+<section id="ejemplo-8-métricas-especializadas-conteos-y-ordenamiento" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ejemplo-8-métricas-especializadas-conteos-y-ordenamiento">Ejemplo 8: Métricas especializadas (conteos y ordenamiento)</h3>
 <p>Finalmente, veamos cómo aplicar <code>poisson_log_loss()</code> para un modelo lineal generalizado de conteos y <code>gini_coef()</code> para evaluar capacidad de ordenamiento:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulamos datos de conteos (ej. número de fallas o reclamos)</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>y_conteo <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">100</span>, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> x))</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>datos_conteo <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> x, <span class="at">conteos =</span> y_conteo)</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajustamos un GLM de Poisson</span></span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>mod_pois <span class="ot">&lt;-</span> <span class="fu">glm</span>(conteos <span class="sc">~</span> x, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> datos_conteo)</span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>datos_conteo <span class="ot">&lt;-</span> datos_conteo <span class="sc">|&gt;</span></span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred_tasa =</span> <span class="fu">predict</span>(mod_pois, <span class="at">type =</span> <span class="st">"response"</span>))</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluamos pérdida logarítmica de Poisson y coeficiente de Gini</span></span>
-<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>metricas_conteo <span class="ot">&lt;-</span> <span class="fu">metric_set</span>(poisson_log_loss, gini_coef, rmse, mae)</span>
-<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="fu">metricas_conteo</span>(datos_conteo, <span class="at">truth =</span> conteos, <span class="at">estimate =</span> pred_tasa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulamos datos de conteos (ej. número de fallas o reclamos)</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>y_conteo <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">100</span>, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> x))</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>datos_conteo <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> x, <span class="at">conteos =</span> y_conteo)</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajustamos un GLM de Poisson</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>mod_pois <span class="ot">&lt;-</span> <span class="fu">glm</span>(conteos <span class="sc">~</span> x, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> datos_conteo)</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>datos_conteo <span class="ot">&lt;-</span> datos_conteo <span class="sc">|&gt;</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pred_tasa =</span> <span class="fu">predict</span>(mod_pois, <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluamos pérdida logarítmica de Poisson y coeficiente de Gini</span></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>metricas_conteo <span class="ot">&lt;-</span> <span class="fu">metric_set</span>(poisson_log_loss, gini_coef, rmse, mae)</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a><span class="fu">metricas_conteo</span>(datos_conteo, <span class="at">truth =</span> conteos, <span class="at">estimate =</span> pred_tasa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   .metric          .estimator .estimate
@@ -1037,6 +1133,14 @@ Maserati Bora  15.0  16.29162</code></pre>
 </ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-R-yardstick" class="csl-entry" role="listitem">
+Kuhn, Max, Davis Vaughan, and Emil Hvitfeldt. 2026. <em>Yardstick: Tidy Characterizations of Model Performance</em>. <a href="https://doi.org/10.32614/CRAN.package.yardstick">https://doi.org/10.32614/CRAN.package.yardstick</a>.
+</div>
+<div id="ref-mpv06" class="csl-entry" role="listitem">
+Montgomery, E. &amp; Vining, D. &amp; Peck. 2006. <em>Introducción Al Análisis de Regresión Lineal</em>. 3ed ed. Cecsa.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

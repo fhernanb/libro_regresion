@@ -45,5 +45,6 @@ format:
       - brand
   pdf: default
 
-editor: visual
+editor: source
+
 

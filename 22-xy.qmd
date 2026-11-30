@@ -1,16 +1,20 @@
 # ¿Cómo obtener la matriz $\boldsymbol{X}$ y el vector $\boldsymbol{y}$? {#xy}
+
 En este corto capítulo se muestra cómo crear la matriz $\boldsymbol{X}$ y el vector $\boldsymbol{y}$ necesario para aplicar varios modelos predictivos.
 
 Las funciones `model.matrix`, `model.frame` y `model.extract` son útiles para obtener la matriz $\boldsymbol{X}$ y el vector $\boldsymbol{y}$. A continuación se muestra un ejemplo ilustrativo.
 
-## Ejemplo {-}
+## Ejemplo {.unnumbered}
+
 Usando la base de datos de abajo construya la matriz $\boldsymbol{X}$ y el vector $\boldsymbol{y}$ para crear un modelo de regresión que explique la variable `Precio` del apartamento en función del `Area` del apartamento y `Pisci`. Tome el nivel `Sin` de la variable `Pisci` como nivel de referencia.
 
 <p align="center">
-  <img src="images/obtencion_X_y.png" width="200">
+
+<img src="images/obtencion_X_y.png" width="200"/>
+
 </p>
 
-__Solución__
+**Solución**
 
 Lo primero es crear el marco de datos así:
 
@@ -37,4 +41,3 @@ mf <- model.frame(Precio ~ Area + Pisci, data=datos)
 y <- model.extract(mf, "response")
 y
 ```
-

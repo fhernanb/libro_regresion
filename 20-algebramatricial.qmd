@@ -1,11 +1,15 @@
 # Algebra matricial con R {#algmat}
+
 En este capítulo se muestran algunas funciones útiles para álgebra lineal con R.
 
-## Matrices {-}
-Una matriz es un arreglo bidimensional (filas y columna) de números. 
+## Matrices {.unnumbered}
+
+Una matriz es un arreglo bidimensional (filas y columna) de números.
 
 <p align="center">
-  <img src="images/matriz.png" width="400">
+
+<img src="images/matriz.png" width="400"/>
+
 </p>
 
 La función para crear una matriz es `matrix`. A continuación se muestran los argumentos de la función.
@@ -14,7 +18,8 @@ La función para crear una matriz es `matrix`. A continuación se muestran los a
 matrix(data=NA, nrow=1, ncol=1, byrow=FALSE, dimnames=NULL)
 ```
 
-### Ejemplo {-}
+### Ejemplo {.unnumbered}
+
 Crear en R la matriz $M$ siguiente.
 
 $$
@@ -24,7 +29,7 @@ M = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-__Solución__
+**Solución**
 
 Para crear la matriz podemos usar el siguiente código.
 
@@ -34,33 +39,36 @@ M <- matrix(c(1, 2,
 M
 ```
 
-## Operaciones básicas sobre una matriz {-}
+## Operaciones básicas sobre una matriz {.unnumbered}
+
 En la siguiente tabla se listan algunas de las funciones que se pueden utilizar sobre matrices. Los objetos `A` y `B` son matrices mientras que los objetos `x` y `b` son vectores.
 
-Operador  | Descripción
-------------- | -------------
-`A * B`	  | Element-wise multiplication
-`A %*% B`	| Matrix multiplication
-`A %o% B`	| Outer product. $AB^\top$.
-`t(A)`	  | Transpose
-`diag(x)`	| Creates diagonal matrix with elements of x in the principal diagonal
-`diag(A)`	| Returns a vector containing the elements of the principal diagonal
-`diag(k)`	| If `k` is a scalar, this creates a $k \times k$ identity matrix. Go figure.
-`solve(A, b)`	| Returns vector x in the equation b = Ax (i.e., A-1b)
-`solve(A)`	| Inverse of A where A is a square matrix.
-`ginv(A)`	| Moore-Penrose Generalized Inverse of A.
-`ginv(A)`	| requires loading the MASS package.
-`cbind(A,B,...)`	| Combine matrices(vectors) horizontally. Returns a matrix.
-`rbind(A,B,...)`	| Combine matrices(vectors) vertically. Returns a matrix.
-`rowMeans(A)`	| Returns vector of row means.
-`rowSums(A)`	| Returns vector of row sums.
-`colMeans(A)`	| Returns vector of column means.
-`colSums(A)`	| Returns vector of column sums.
+| Operador | Descripción |
+|------------------------------------|------------------------------------|
+| `A * B` | Element-wise multiplication |
+| `A %*% B` | Matrix multiplication |
+| `A %o% B` | Outer product. $AB^\top$. |
+| `t(A)` | Transpose |
+| `diag(x)` | Creates diagonal matrix with elements of x in the principal diagonal |
+| `diag(A)` | Returns a vector containing the elements of the principal diagonal |
+| `diag(k)` | If `k` is a scalar, this creates a $k \times k$ identity matrix. Go figure. |
+| `solve(A, b)` | Returns vector x in the equation b = Ax (i.e., A-1b) |
+| `solve(A)` | Inverse of A where A is a square matrix. |
+| `ginv(A)` | Moore-Penrose Generalized Inverse of A. |
+| `ginv(A)` | requires loading the MASS package. |
+| `cbind(A,B,...)` | Combine matrices(vectors) horizontally. Returns a matrix. |
+| `rbind(A,B,...)` | Combine matrices(vectors) vertically. Returns a matrix. |
+| `rowMeans(A)` | Returns vector of row means. |
+| `rowSums(A)` | Returns vector of row sums. |
+| `colMeans(A)` | Returns vector of column means. |
+| `colSums(A)` | Returns vector of column sums. |
 
-## Rango de una matriz {-}
+## Rango de una matriz {.unnumbered}
+
 El rango de una matriz es el número máximo de columnas (filas respectivamente) que son linealmente independientes.
 
-### Ejemplo {-}
+### Ejemplo {.unnumbered}
+
 Calcular el rango de la matriz $M$ siguiente.
 
 $$
@@ -71,7 +79,7 @@ M = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-__Solución__
+**Solución**
 
 Lo primero es crear la matriz $M$.
 
@@ -97,8 +105,8 @@ library(Matrix)
 rankMatrix(M)[1]
 ```
 
+### Ejemplo {.unnumbered}
 
-### Ejemplo {-}
 Calcular el rango de la matriz $N$ siguiente.
 
 $$
@@ -109,7 +117,7 @@ N = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-__Solución__
+**Solución**
 
 Lo primero es crear la matriz $N$.
 

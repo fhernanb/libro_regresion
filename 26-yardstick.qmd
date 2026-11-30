@@ -8,18 +8,18 @@ En los capítulos anteriores hemos estudiado cómo ajustar modelos de regresión
 
 </p>
 
-En el ecosistema `tidymodels` de R, el paquete **`yardstick`** proporciona una interfaz unificada, coherente y basada en los principios de datos ordenados (*tidy data*) para calcular métricas de desempeño de modelos. En este capítulo nos enfocaremos exclusivamente en las **métricas numéricas** diseñadas para evaluar modelos de regresión, dejando de lado las métricas de clasificación.
+En el ecosistema `tidymodels` de R, el paquete **yardstick** de @R-yardstick. proporciona una interfaz unificada, coherente y basada en los principios de datos ordenados (*tidy data*) para calcular métricas de desempeño de modelos. En este capítulo nos enfocaremos exclusivamente en las **métricas numéricas** diseñadas para evaluar modelos de regresión, dejando de lado las métricas de clasificación.
 
-## Filosofía y estructura del paquete `yardstick` {.unnumbered}
+## Filosofía y estructura del paquete **yardstick** {.unnumbered}
 
-Antes de revisar cada métrica en detalle, conviene comprender las reglas de diseño que gobiernan todas las funciones de `yardstick`:
+Antes de revisar cada métrica en detalle, conviene comprender las reglas de diseño que gobiernan todas las funciones de **yardstick**:
 
 1. **Dos interfaces por cada métrica:**
    * **Interfaz de tabla (`metrica(data, truth, estimate, ...)`):** recibe un `data.frame` o `tibble` como primer argumento y los nombres sin comillas (*unquoted*) de las columnas correspondientes a los valores reales (`truth`) y los valores predichos (`estimate`). Siempre devuelve un `tibble` con tres columnas: `.metric` (nombre de la métrica), `.estimator` (tipo de estimador, usualmente `"standard"`) y `.estimate` (valor numérico calculado).
    * **Interfaz de vectores (`metrica_vec(truth, estimate, ...)`):** recibe directamente dos vectores numéricos y devuelve un único valor escalar (`numeric`). Resulta útil dentro de funciones personalizadas o cálculos rápidos fuera de un flujo `dplyr`.
 
 2. **Convención de signo para el error:**
-   en `yardstick`, el error residual se define sistemáticamente como:
+   en **yardstick**, el error residual se define sistemáticamente como:
    $$e_i = y_i - \hat{y}_i = \text{truth}_i - \text{estimate}_i,$$
    donde $y_i$ representa el valor real observado ($\text{truth}_i$) y $\hat{y}_i$ el valor predicho por el modelo ($\text{estimate}_i$). Un error positivo indica **subestimación** ($y_i > \hat{y}_i$), mientras que un error negativo indica **sobreestimación** ($y_i < \hat{y}_i$).
 
@@ -30,7 +30,7 @@ Antes de revisar cada métrica en detalle, conviene comprender las reglas de dis
    * **Cero:** El valor óptimo es exactamente $0$, pero puede tomar valores positivos o negativos (métricas de sesgo como `msd()` y `mpe()`).
 
 4. **Soporte nativo para grupos y ponderaciones:**
-   si se pasa un `data.frame` agrupado mediante `dplyr::group_by()` (por ejemplo, por pliegues de validación cruzada o por modelos candidatos), `yardstick` calcula la métrica de forma independiente para cada grupo. Además, todas las métricas numéricas admiten el argumento `case_weights` para incorporar pesos muestrales o de frecuencia.
+   si se pasa un `data.frame` agrupado mediante `dplyr::group_by()` (por ejemplo, por pliegues de validación cruzada o por modelos candidatos), **yardstick** calcula la métrica de forma independiente para cada grupo. Además, todas las métricas numéricas admiten el argumento `case_weights` para incorporar pesos muestrales o de frecuencia.
 
 ```{r}
 #| label: setup-yardstick
@@ -45,9 +45,9 @@ library(ggplot2)
 
 ---
 
-## Catálogo completo de métricas de regresión en `yardstick` {.unnumbered}
+## Catálogo completo de métricas de regresión en **yardstick** {.unnumbered}
 
-A la versión `1.5.0` de `yardstick`, existen varias orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:
+A la versión `1.5.0` de **yardstick**, existen varias orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:
 
 ```{r}
 #| label: listar-metricas
@@ -98,7 +98,7 @@ Cuando se desea comparar el desempeño de un modelo entre distintos conjuntos de
 * **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
 * **Fórmula:**
   $$\text{MAPE} = \frac{100}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right|$$
-* **Interpretación:** Expresa el error absoluto como un porcentaje del valor real. Note que `yardstick` multiplica por $100$, por lo que un resultado de `12.5` significa un error promedio del $12.5\%$.
+* **Interpretación:** Expresa el error absoluto como un porcentaje del valor real. Note que **yardstick** multiplica por $100$, por lo que un resultado de `12.5` significa un error promedio del $12.5\%$.
 * **Precaución:** Si algún valor observado es exactamente cero ($y_i = 0$), el cociente se indefine y la función devuelve `Inf` o `NaN`. Además, penaliza más fuertemente las sobreestimaciones cuando $y_i$ es pequeño.
 
 #### Error Porcentual Absoluto Medio Simétrico (`smape()` / `smape_vec()`) {.unnumbered}
@@ -237,16 +237,17 @@ Este grupo evalúa qué tan bien las predicciones reproducen la variabilidad, la
 | `gini_coef()` | Coeficiente de Gini normalizado | Maximizar | $[-1, 1]$ | Capacidad de ordenamiento (riesgo/seguros). |
 
 
-
 ## Ejemplos prácticos con R {.unnumbered}
+En esta sección se muestran varios ejemplos de cómo utilizar las funciones del paquete **yardstick** de @R-yardstick.
 
-### Ejemplo 0: Cálculo de métricas con vectores {.unnumbered}
+### Ejemplo 1: Cálculo de métricas con vectores {.unnumbered}
 
 Se ajustó un modelo de regresión en el cual la variable respuesta verdadera tenía los siguientes valores $Y$ de 15, 19, 20, 13 y 14. El modelo de regresión ajustado generó los siguientes valores estimados $\hat{Y}$ de 16, 19, 21, 14 y 13. Calcular el mse, mape y rsq para el modelo ajustado.
 
 Lo primero que debemos hacer es construir los dos vectores con la información y luego usar las métricas de interés `xxx_vec` para poderlas usar con los vectores creados. El código completo es el siguiente:
 
 ```{r}
+library(yardstick)
 y_obs <- c(15, 19, 20, 13, 14)
 y_hat <- c(16, 19, 21, 14, 13)
 
@@ -255,10 +256,52 @@ mape_vec(truth=y_obs, estimate=y_hat)
 rsq_vec(truth=y_obs, estimate=y_hat)
 ```
 
+### Ejemplo 2: Cálculo de métricas con tablas {.unnumbered}
 
-### Ejemplo 1: Uso básico e interfaz vectorial vs. tabla {.unnumbered}
+Como ilustración vamos a usar los datos del ejemplo 3.1 del libro de @mpv06. En el ejemplo 3.1 los autores ajustaron un modelo de regresión lineal múltiple para explicar el **Tiempo** necesario para que un trabajador haga el mantenimiento y surta una máquina dispensadora de refrescos en función de las variables **Número de Cajas** y **Distancia**. Vamos a ajustar el mismo modelo y luego vamos a calcular las métricas de desempeño rmse, rmse relativo y msd.
 
-Para ilustrar el funcionamiento básico de `yardstick`, utilizaremos el conjunto de datos `mtcars`, dividiéndolo en un conjunto de entrenamiento (70%) y uno de prueba (30%) para predecir el rendimiento de combustible (`mpg`).
+<p align="center">
+
+<img src="images/ilustracion_refrescos.png" width="400"/>
+
+</p>
+
+Lo primero que debemos hacer es cargar la base de datos con el data frame, luego ajustar el modelo y almacenarlo en el objeto `mod` y por último vamos a crear un nuevo data frame `results` con la variable respuesta y los valores estimados $\hat{Y}$. El código para hacer esto se muestra a continuación:
+
+```{r}
+#| message: false
+library(dplyr)
+library(yardstick)
+library(MPV)
+
+colnames(softdrink) <- c("tiempo", "cantidad", "distancia")
+
+mod <- lm(tiempo ~ cantidad + distancia, data=softdrink)
+
+# Generamos las predicciones en el conjunto de prueba
+results <- softdrink |>
+  mutate(y_hat = predict(mod)) |>
+  select(tiempo, y_hat)
+
+results |> head()
+results |> class()
+```
+
+Como el objeto `results` tiene los resultados y es un data frame, vamos a calcular las métricas usando las funciones respectivas. 
+
+```{r}
+mse(results, truth=tiempo, estimate=y_hat)
+rmse_relative(results, truth=tiempo, estimate=y_hat)
+msd(results, truth=tiempo, estimate=y_hat)
+```
+
+::: {.callout-important}
+Note que en los ejemplos anteriores se usó la función `xxx_vec` y luego la función `xxx`. ¿A qué se debe esta diferencia?
+:::
+
+### Ejemplo 3: Uso básico e interfaz vectorial vs. tabla {.unnumbered}
+
+Para ilustrar el funcionamiento básico de **yardstick**, utilizaremos el conjunto de datos `mtcars`, dividiéndolo en un conjunto de entrenamiento (70%) y uno de prueba (30%) para predecir el rendimiento de combustible (`mpg`).
 
 ```{r}
 #| label: ejemplo-basico
@@ -297,7 +340,7 @@ rmse_vec(truth = resultados_test$mpg, estimate = resultados_test$pred_mod1)
 
 ---
 
-### Ejemplo 2: Diferencia crítica entre `rsq()`, `rsq_trad()` y `ccc()` {.unnumbered}
+### Ejemplo 4: Diferencia crítica entre `rsq()`, `rsq_trad()` y `ccc()` {.unnumbered}
 
 Uno de los errores más frecuentes al evaluar modelos de regresión es confundir la correlación lineal con la exactitud de las predicciones. Veamos qué ocurre cuando un modelo tiene un sesgo sistemático fuerte (por ejemplo, suma 15 millas por galón a todas las predicciones):
 
@@ -324,9 +367,9 @@ Observe los resultados:
 
 ---
 
-### Ejemplo 3: Combinando métricas con `metrics()` y `metric_set()` {.unnumbered}
+### Ejemplo 5: Combinando métricas con `metrics()` y `metric_set()` {.unnumbered}
 
-En la práctica, rara vez evaluamos un modelo con una sola métrica. `yardstick` ofrece dos herramientas principales para calcular múltiples métricas simultáneamente:
+En la práctica, rara vez evaluamos un modelo con una sola métrica. **yardstick** ofrece dos herramientas principales para calcular múltiples métricas simultáneamente:
 
 1. `metrics()`: Calcula un conjunto estándar por defecto. Cuando `truth` es numérico, calcula automáticamente `rmse()`, `rsq()` y `mae()`.
 2. `metric_set()`: Permite construir una **función personalizada** que agrupa cualquier combinación de métricas numéricas.
@@ -346,7 +389,7 @@ mis_metricas(resultados_test, truth = mpg, estimate = pred_mod1)
 
 ---
 
-### Ejemplo 4: Ajuste de hiperparámetros en métricas con `metric_tweak()` {.unnumbered}
+### Ejemplo 6: Ajuste de hiperparámetros en métricas con `metric_tweak()` {.unnumbered}
 
 Algunas métricas como `huber_loss()`, `huber_loss_pseudo()` o `mase()` poseen argumentos adicionales (como `delta` o `m`). Si deseamos incluirlas dentro de un `metric_set()` con un valor distinto al predeterminado, utilizamos `metric_tweak()`:
 
@@ -363,9 +406,9 @@ metricas_robustas(resultados_test, truth = mpg, estimate = pred_mod1)
 
 ---
 
-### Ejemplo 5: Comparación simultánea de múltiples modelos de regresión {.unnumbered}
+### Ejemplo 7: Comparación simultánea de múltiples modelos de regresión {.unnumbered}
 
-La verdadera potencia de `yardstick` se manifiesta cuando comparamos varios modelos candidatos de manera ordenada utilizando `tidyr::pivot_longer()` y `dplyr::group_by()`.
+La verdadera potencia de **yardstick** se manifiesta cuando comparamos varios modelos candidatos de manera ordenada utilizando `tidyr::pivot_longer()` y `dplyr::group_by()`.
 
 Comparemos cuatro especificaciones distintas sobre los datos de prueba:
 * **Modelo 1:** Lineal aditivo (`wt + hp + cyl`).
@@ -379,18 +422,14 @@ Comparemos cuatro especificaciones distintas sobre los datos de prueba:
 mod2 <- lm(mpg ~ poly(wt, 2) + hp, data = datos_train)
 mod3 <- lm(log(mpg) ~ wt + hp, data = datos_train)
 mod4 <- lm(mpg ~ 1, data = datos_train)
-
-
 ```
 
 Para presentar los resultados en un formato tabular limpio ideal para un reporte o artículo científico, podemos pivotar la salida a formato ancho:
 
 
-
-
 ---
 
-### Ejemplo 6: Métricas especializadas (conteos y ordenamiento) {.unnumbered}
+### Ejemplo 8: Métricas especializadas (conteos y ordenamiento) {.unnumbered}
 
 Finalmente, veamos cómo aplicar `poisson_log_loss()` para un modelo lineal generalizado de conteos y `gini_coef()` para evaluar capacidad de ordenamiento:
 

@@ -400,13 +400,17 @@ window.Quarto = {
 <h2 class="unnumbered anchored" data-anchor-id="es-posible-incluir-variables-cualitativas">¿Es posible incluir variables cualitativas?</h2>
 <p>Una de las preguntas frecuentes entre los que inician el estudio de los modelos de regresión es: ¿se pueden incluir variables cualitativas en un modelo de regresión?</p>
 <p>La respuesta es <strong>SI</strong>, definitivamente si.</p>
-<p>A continuación una figura que ilustra algunas de las variables que se pueden incluir en la construcción de un modelo de regresión.</p>
-<div class="cell" data-layout-align="center">
+<p>A continuación la <a href="#fig-cuali01" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> que ilustra algunas de las variables que se pueden incluir en la construcción de un modelo de regresión.</p>
+<div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/embudo.png" class="img-fluid figure-img" width="438"></p>
-<figcaption>Variables variables cualitativas a incluir en un modelo.</figcaption>
+<div id="fig-cuali01" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cuali01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/embudo.png" class="img-fluid figure-img" width="365">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cuali01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Variables variables cualitativas a incluir en un modelo..
+</figcaption>
 </figure>
 </div>
 </div>
@@ -415,20 +419,24 @@ window.Quarto = {
 <section id="variable-indicadora-dummy-ficticia-o-binaria" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="variable-indicadora-dummy-ficticia-o-binaria">Variable indicadora, dummy, ficticia o binaria</h2>
 <p>La palabra indicadora, dummy, ficticia o binaria es la denominación genérica para una variable que toma valores de 0 o de 1 y que se utiliza para re-expresar variables cualitativas.</p>
-<p>Observe la figura @ref(fig:cuali02). En la parte izquierda se tiene una base original de ejemplo con las variables precio, área y piscina, asociadas a seis apartamentos. La variable cualitativa Piscina de niveles <strong>sin</strong>, <strong>pequeña</strong> y <strong>grande</strong>, el nivel <strong>sin</strong> es el nivel de referencia natural.</p>
-<p>Al lado derecho de la figura @ref(fig:cuali02) está la base transformada y vemos que hay 4 variables. Las nuevas variables <strong>PisPeq</strong> y <strong>PisGra</strong> son 2 variables indicadoras que logran resumir la información de la variable Piscina que tiene 3 variables.</p>
+<p>Observe la <a href="#fig-cuali02" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>. En la parte izquierda se tiene una base original de ejemplo con las variables precio, área y piscina, asociadas a seis apartamentos. La variable cualitativa Piscina de niveles <strong>sin</strong>, <strong>pequeña</strong> y <strong>grande</strong>, el nivel <strong>sin</strong> es el nivel de referencia natural.</p>
+<p>Al lado derecho de la <a href="#fig-cuali02" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> está la base transformada y vemos que hay 4 variables. Las nuevas variables <strong>PisPeq</strong> y <strong>PisGra</strong> son 2 variables indicadoras que logran resumir la información de la variable Piscina que tiene 3 variables.</p>
 <p>Para comprender como las 2 variables indicadoras pueden resumir la información de la variable Piscina, vamos a considerar los siguientes tres casos:</p>
 <ol type="1">
 <li>Si <code>PisPeq = 0</code> y <code>PisGra = 0</code>, entonces el apartamento está <strong>SIN</strong> piscina.</li>
 <li>Si <code>PisPeq = 1</code> y <code>PisGra = 0</code>, entonces el apartamento tiene piscina <strong>PEQUEÑA</strong>.</li>
 <li>Si <code>PisPeq = 0</code> y <code>PisGra = 1</code>, entonces el apartamento tiene piscina <strong>GRANDE</strong>.</li>
 </ol>
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/var_cuali_01.png" class="img-fluid figure-img" width="631"></p>
-<figcaption>Transformando una base de datos con variables cualitativas.</figcaption>
+<div id="fig-cuali02" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cuali02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/var_cuali_01.png" class="img-fluid figure-img" width="526">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cuali02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Transformando una base de datos con variables cualitativas.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -445,13 +453,13 @@ Como regla general, si una variable cualitativa tiene <span class="math inline">
 <p>Crear manualmente variables indicadoras para re-expresar variables cualitativas es una tarea muy sencilla, manualmente la podemos hacer. Sin embargo, R posee una herramienta que nos permite convertir la base de datos original en una base de datos transformada (con variables indicadoras). Para este fin se usa la función <code>model.matrix</code>.</p>
 <section id="ejemplo" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="ejemplo">Ejemplo</h3>
-<p>Retomando la base de datos original mostrada en la figura @ref(fig:cuali02) vamos a crear la matriz de diseño <span class="math inline">\(\boldsymbol{X}\)</span> para ajustar el modelo siguiente:</p>
+<p>Retomando la base de datos original mostrada en la <a href="#fig-cuali02" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> vamos a crear la matriz de diseño <span class="math inline">\(\boldsymbol{X}\)</span> para ajustar el modelo siguiente:</p>
 <p><span class="math display">\[\begin{align}
 Precio_i &amp;\sim N(\mu_i, \sigma^2), \\
 \mu_i &amp;= \beta_0 + \beta_1 Area_i + \beta_2 PisciPequena_i + \beta_3 PisiGrande_i, \\
 \sigma^2 &amp;= \text{constante}
 \end{align}\]</span></p>
-<p>Lo primero a realizar es ingresar los datos para el ejemplo mostrado en la figura @ref(fig:cuali02). El código necesario se muestra a continuación.</p>
+<p>Lo primero a realizar es ingresar los datos para el ejemplo mostrado en la <a href="#fig-cuali02" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>. El código necesario se muestra a continuación.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Precio <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">11</span>, <span class="dv">16</span>, <span class="dv">7</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Area <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
@@ -491,8 +499,8 @@ Precio_i &amp;\sim N(\mu_i, \sigma^2), \\
 \sigma^2 &amp;= \text{constante}
 \end{align}\]</span></p>
 <p align="center">
-<img src="images/types_cars.png" width="500">
-</p>
+</p><p><img src="images/types_cars.png" width="500"></p>
+<p></p>
 <p><strong>Solución</strong></p>
 <p>Lo primero a realizar es cargar el paquete y explorar las variables de interés con la ayuda de la función <code>str</code>.</p>
 <div class="cell">
@@ -584,8 +592,8 @@ Warning
 <p>Una pregunta frecuente entre los usuarios es ¿cómo saber si una variable cualitativa es significativa para un modelo?</p>
 <p>Cuando se incluye una variable cualitativa de <span class="math inline">\(k\)</span> niveles en un modelo de regresión, aparecen <span class="math inline">\(k-1\)</span> variables indicadoras y por lo tanto <span class="math inline">\(k-1\)</span> valores-P en la tabla resumen. Usar esos valores-P nos puede llevar a conclusiones erróneas.</p>
 <p align="center">
-<img src="images/signi_var_cuali.png" width="400">
-</p>
+</p><p><img src="images/signi_var_cuali.png" width="400"></p>
+<p></p>
 <p>Para saber si una variable cualitativa es significativa para un modelo hay dos formas:</p>
 <ol type="1">
 <li>Crear una anova y ver si la variable cualitativa es significativa en el modelo es decir, usando <code>anova(mod)</code>.</li>
@@ -596,8 +604,8 @@ Warning
 <p>En este ejemplo vamos a retomar los datos del ejemplo anterior en el cual se usa la base de datos <code>Cars93</code> del paquete <code>MASS</code>. El objetivo es ajustar un modelo para explicar el precio del auto en función del tamaño del motor y del tipo de auto.</p>
 <p>Supongamos el tamaño del motor está presente en el modelo, ¿será la variable tipo de auto significativa para el modelo?</p>
 <p align="center">
-<img src="images/types_cars.png" width="350">
-</p>
+</p><p><img src="images/types_cars.png" width="350"></p>
+<p></p>
 <p><strong>Solución</strong></p>
 <p><strong>Forma 1</strong><br>
 En la forma 1 debemos ajustar el modelo y usar la función <code>anova</code> para ver si la variable cualitativa es significativa en el modelo.</p>
