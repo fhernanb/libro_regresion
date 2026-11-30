@@ -10,6 +10,8 @@ En los capítulos anteriores hemos estudiado cómo ajustar modelos de regresión
 
 En el ecosistema `tidymodels` de R, el paquete **yardstick** de @R-yardstick. proporciona una interfaz unificada, coherente y basada en los principios de datos ordenados (*tidy data*) para calcular métricas de desempeño de modelos. En este capítulo nos enfocaremos exclusivamente en las **métricas numéricas** diseñadas para evaluar modelos de regresión, dejando de lado las métricas de clasificación.
 
+En este [enlace](https://notebook.google.com/notebook/db9cfd46-714a-47de-bc19-c335b3cb8d0d) usted podrá encontrar un NotebookLM con un podcast sobre métricas de regresión.
+
 ## Filosofía y estructura del paquete **yardstick** {.unnumbered}
 
 Antes de revisar cada métrica en detalle, conviene comprender las reglas de diseño que gobiernan todas las funciones de **yardstick**:
