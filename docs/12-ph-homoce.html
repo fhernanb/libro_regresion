@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,7 +98,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-345df92c34fc063015aeb6eb30fb760f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -354,6 +354,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./26-yardstick.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Métricas para regresión</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
@@ -453,7 +459,7 @@ H_1 &amp;: \text{los errores no tienen varianza constante.}
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(estadistico, valorP)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     estadistico       valorP
-[1,]    34.32836 3.513113e-08</code></pre>
+[1,]    43.35162 3.857585e-10</code></pre>
 </div>
 </div>
 <p>Vamos a aplicar la prueba de forma automática con la función <code>bptest</code>.</p>
@@ -465,7 +471,7 @@ H_1 &amp;: \text{los errores no tienen varianza constante.}
     studentized Breusch-Pagan test
 
 data:  mod
-BP = 34.328, df = 2, p-value = 3.513e-08</code></pre>
+BP = 43.352, df = 2, p-value = 3.858e-10</code></pre>
 </div>
 </div>
 <p>De la salida anterior se observa que el valor-P es menor que el nivel de significancia usual de 5%, por lo tanto, hay evidencias para decir que no se cumple la homocedasticidad de los <span class="math inline">\(e_i\)</span>.</p>
@@ -490,7 +496,7 @@ BP = 34.328, df = 2, p-value = 3.513e-08</code></pre>
     studentized Breusch-Pagan test
 
 data:  mod
-BP = 43.17, df = 5, p-value = 3.413e-08</code></pre>
+BP = 46.808, df = 5, p-value = 6.216e-09</code></pre>
 </div>
 </div>
 <p>Como el valor-P es pequeño entonces hay evidencias para rechazar la hipótesis de homocedasticidad.</p>
@@ -502,8 +508,8 @@ BP = 43.17, df = 5, p-value = 3.413e-08</code></pre>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>valorP <span class="ot">&lt;-</span> <span class="fu">pchisq</span>(<span class="at">q=</span>estadistico, <span class="at">df=</span><span class="dv">5</span>, <span class="at">lower.tail=</span><span class="cn">FALSE</span>)</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(estadistico, valorP)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     estadistico       valorP
-[1,]    43.17002 3.413178e-08</code></pre>
+<pre><code>     estadistico     valorP
+[1,]    46.80839 6.2161e-09</code></pre>
 </div>
 </div>
 </section>
@@ -525,7 +531,7 @@ BP = 43.17, df = 5, p-value = 3.413e-08</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>Non-constant Variance Score Test 
 Variance formula: ~ fitted.values 
-Chisquare = 40.86008, Df = 1, p = 1.6353e-10</code></pre>
+Chisquare = 33.99681, Df = 1, p = 5.5202e-09</code></pre>
 </div>
 </div>
 </section>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,7 +98,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-345df92c34fc063015aeb6eb30fb760f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -350,6 +350,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./25-misspecification.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Mala especificación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-yardstick.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Métricas para regresión</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -622,7 +628,7 @@ H_1 &amp;= \text{los residuales NO tienen distribución normal.}
     Shapiro-Wilk normality test
 
 data:  ei
-W = 0.99687, p-value = 0.4497</code></pre>
+W = 0.99714, p-value = 0.5368</code></pre>
 </div>
 </div>
 <p>De la salida anterior vemos que el valor-p es mayor que un nivel de significancia del 7 por ciento, eso significa que no hay evidencias para rechazar <span class="math inline">\(H_0\)</span>.</p>
@@ -684,7 +690,7 @@ H_1 &amp;= \text{los residuales NO tienen distribución normal.}
     Shapiro-Wilk normality test
 
 data:  ei
-W = 0.91686, p-value = 5.865e-16</code></pre>
+W = 0.94083, p-value = 3.244e-13</code></pre>
 </div>
 </div>
 <p>De la salida anterior vemos que el valor-p es menor que un nivel de significancia del 7 por ciento, eso significa que no hay evidencias para rechazar <span class="math inline">\(H_0\)</span>.</p>
@@ -740,7 +746,7 @@ H_1 &amp;= \text{los residuales NO tienen distribución normal.}
     Shapiro-Wilk normality test
 
 data:  ei
-W = 0.88346, p-value &lt; 2.2e-16</code></pre>
+W = 0.90629, p-value &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>De la salida anterior vemos que el valor-p es menor que un nivel de significancia del 7 por ciento, eso significa que no hay evidencias para rechazar <span class="math inline">\(H_0\)</span>.</p>

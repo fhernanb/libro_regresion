@@ -1,0 +1,410 @@
+# Métricas para regresión {#metricas}
+
+En los capítulos anteriores hemos estudiado cómo ajustar modelos de regresión lineal simple, múltiple, polinomial y cómo realizar diagnósticos sobre los residuales. Sin embargo, cuando disponemos de varios modelos candidatos, necesitamos criterios cuantitativos objetivos que nos permitan medir la calidad de las predicciones y comparar el desempeño entre modelos, tanto en los datos de entrenamiento como en conjuntos de validación o prueba (*test*).
+
+<p align="center">
+
+<img src="images/yardstick.png" width="200"/>
+
+</p>
+
+En el ecosistema `tidymodels` de R, el paquete **`yardstick`** proporciona una interfaz unificada, coherente y basada en los principios de datos ordenados (*tidy data*) para calcular métricas de desempeño de modelos. En este capítulo nos enfocaremos exclusivamente en las **métricas numéricas** diseñadas para evaluar modelos de regresión, dejando de lado las métricas de clasificación.
+
+## Filosofía y estructura del paquete `yardstick` {.unnumbered}
+
+Antes de revisar cada métrica en detalle, conviene comprender las reglas de diseño que gobiernan todas las funciones de `yardstick`:
+
+1. **Dos interfaces por cada métrica:**
+   * **Interfaz de tabla (`metrica(data, truth, estimate, ...)`):** recibe un `data.frame` o `tibble` como primer argumento y los nombres sin comillas (*unquoted*) de las columnas correspondientes a los valores reales (`truth`) y los valores predichos (`estimate`). Siempre devuelve un `tibble` con tres columnas: `.metric` (nombre de la métrica), `.estimator` (tipo de estimador, usualmente `"standard"`) y `.estimate` (valor numérico calculado).
+   * **Interfaz de vectores (`metrica_vec(truth, estimate, ...)`):** recibe directamente dos vectores numéricos y devuelve un único valor escalar (`numeric`). Resulta útil dentro de funciones personalizadas o cálculos rápidos fuera de un flujo `dplyr`.
+
+2. **Convención de signo para el error:**
+   en `yardstick`, el error residual se define sistemáticamente como:
+   $$e_i = y_i - \hat{y}_i = \text{truth}_i - \text{estimate}_i$$
+   donde $y_i$ representa el valor real observado ($\text{truth}_i$) y $\hat{y}_i$ el valor predicho por el modelo ($\text{estimate}_i$). Un error positivo indica **subestimación** ($y_i > \hat{y}_i$), mientras que un error negativo indica **sobreestimación** ($y_i < \hat{y}_i$).
+
+3. **Dirección de optimización:**
+   cada métrica tiene asociada una dirección clara:
+   * **Minimizar (`minimize`):** Valores cercanos a $0$ indican mejor ajuste (por ejemplo, `rmse()`, `mae()`).
+   * **Maximizar (`maximize`):** Valores altos (cercanos a $1$ o $\infty$, según el rango) indican mejor desempeño (por ejemplo, `rsq()`, `ccc()`).
+   * **Cero (`zero`):** El valor óptimo es exactamente $0$, pero puede tomar valores positivos o negativos (métricas de sesgo como `msd()` y `mpe()`).
+
+4. **Soporte nativo para grupos y ponderaciones:**
+   si se pasa un `data.frame` agrupado mediante `dplyr::group_by()` (por ejemplo, por pliegues de validación cruzada o por modelos candidatos), `yardstick` calcula la métrica de forma independiente para cada grupo. Además, todas las métricas numéricas admiten el argumento `case_weights` para incorporar pesos muestrales o de frecuencia.
+
+```{r}
+#| label: setup-yardstick
+#| message: false
+#| warning: false
+
+library(yardstick)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+```
+
+---
+
+## Catálogo completo de métricas de regresión en `yardstick` {.unnumbered}
+
+A la versión `1.5.0` de `yardstick`, existen **19 métricas numéricas** orientadas a problemas de regresión. Podemos consultarlas usando el siguiente código:
+
+```{r}
+#| label: listar-metricas
+get_metrics("numeric")
+```
+
+Para facilitar su estudio y selección según el problema aplicado, clasificaremos estas 19 métricas en **cinco familias conceptuales**:
+
+1. Métricas de error absoluto y cuadrático (en unidades originales).
+2. Métricas de error relativo y porcentual (adimensionales).
+3. Métricas de sesgo direccional.
+4. Métricas robustas frente a valores atípicos (*outliers*).
+5. Métricas de correlación, consistencia, conteo y ordenamiento.
+
+A continuación, detallamos la formulación matemática, el rango, la dirección y la interpretación de cada una.
+
+---
+
+### 1. Métricas de error en las unidades de la variable respuesta {.unnumbered}
+
+Estas métricas expresan la magnitud promedio de los errores en la misma escala (o escala al cuadrado) de la variable respuesta $Y$.
+
+#### Error Cuadrático Medio (`mse()` / `mse_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$$
+* **Interpretación:** Promedia los errores al cuadrado. Al elevar al cuadrado, penaliza severamente los errores grandes (valores atípicos) y garantiza que todos los términos sean positivos. Sus unidades son el cuadrado de las unidades de $Y$, lo que dificulta su interpretación directa, aunque es fundamental analíticamente.
+
+#### Raíz del Error Cuadrático Medio (`rmse()` / `rmse_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}$$
+* **Interpretación:** Devuelve el error cuadrático medio a las unidades originales de $Y$. Puede interpretarse aproximadamente como la desviación estándar de los errores de predicción. Sigue siendo sensible a observaciones atípicas.
+
+#### Error Absoluto Medio (`mae()` / `mae_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|$$
+* **Interpretación:** Mide el promedio de las magnitudes absolutas de los errores en las unidades de $Y$. A diferencia del $\text{RMSE}$, otorga un peso lineal a cada error, por lo que es considerablemente más robusto frente a valores atípicos extremos. Cuando $\text{RMSE} \gg \text{MAE}$, suele ser señal de que existen algunos errores muy grandes en las predicciones.
+
+---
+
+### 2. Métricas de error relativo, porcentual y escalado {.unnumbered}
+
+Cuando se desea comparar el desempeño de un modelo entre distintos conjuntos de datos con diferentes escalas de medición, resultan útiles las métricas adimensionales o porcentuales.
+
+#### Error Porcentual Absoluto Medio (`mape()` / `mape_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{MAPE} = \frac{100}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right|$$
+* **Interpretación:** Expresa el error absoluto como un porcentaje del valor real. Note que `yardstick` multiplica por $100$, por lo que un resultado de `12.5` significa un error promedio del $12.5\%$.
+* **Precaución:** Si algún valor observado es exactamente cero ($y_i = 0$), el cociente se indefine y la función devuelve `Inf` o `NaN`. Además, penaliza más fuertemente las sobreestimaciones cuando $y_i$ es pequeño.
+
+#### Error Porcentual Absoluto Medio Simétrico (`smape()` / `smape_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, 200]$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{SMAPE} = \frac{100}{n} \sum_{i=1}^{n} \frac{|\hat{y}_i - y_i|}{(|y_i| + |\hat{y}_i|) / 2}$$
+* **Interpretación:** Corrige parcialmente la asimetría del $\text{MAPE}$ dividiendo el error absoluto entre el promedio de las magnitudes del valor real y el predicho. También se expresa en escala porcentual (multiplicado por $100$).
+
+#### Raíz del Error Cuadrático Medio Relativo (`rmse_relative()` / `rmse_relative_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{RMSE}_{\text{rel}} = \frac{\text{RMSE}}{\max(y) - \min(y)}$$
+* **Interpretación:** Normaliza el $\text{RMSE}$ dividiéndolo por el rango observado de la variable respuesta. Permite evaluar qué proporción del rango total de variación representa el error típico del modelo. Si todos los valores de $y$ son iguales, devuelve `Inf`.
+
+#### Error Absoluto Escalado Medio (`mase()` / `mase_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{MASE} = \frac{\frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|}{\text{MAE}_{\text{naive}}}$$
+  donde $\text{MAE}_{\text{naive}} = \frac{1}{n - m} \sum_{i=m+1}^{n} |y_i - y_{i-m}|$ es el error absoluto medio de un pronóstico ingenuo con rezago $m$ (por defecto `m = 1L`).
+* **Interpretación:** Diseñada originalmente para series de tiempo (por lo que requiere que los datos estén ordenados cronológicamente), compara el error del modelo frente al de un modelo ingenuo (*random walk* o estacional). Un $\text{MASE} < 1$ indica que el modelo supera al pronóstico ingenuo. Permite suministrar un valor externo mediante el argumento `mae_train`.
+
+---
+
+### 3. Métricas de sesgo direccional {.unnumbered}
+
+A diferencia de las métricas anteriores, estas conservan el signo de los residuales ($y_i - \hat{y}_i$) para detectar si el modelo tiende sistemáticamente a subestimar o sobreestimar la respuesta.
+
+#### Desviación Media con Signo (`msd()` / `msd_vec()`) {.unnumbered}
+* **Dirección:** Cero (`zero`) | **Rango:** $(-\infty, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{MSD} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)$$
+* **Interpretación:** Mide el sesgo promedio en las unidades de $Y$. Si $\text{MSD} > 0$, el modelo tiende a subestimar los valores reales; si $\text{MSD} < 0$, tiende a sobreestimarlos. Note que en un modelo de regresión lineal ordinario con intercepto evaluado sobre los mismos datos de entrenamiento, $\text{MSD} = 0$ por construcción; su utilidad radica en evaluar conjuntos de prueba o modelos restringidos/regularizados.
+
+#### Error Porcentual Medio (`mpe()` / `mpe_vec()`) {.unnumbered}
+* **Dirección:** Cero (`zero`) | **Rango:** $(-\infty, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\text{MPE} = \frac{100}{n} \sum_{i=1}^{n} \frac{y_i - \hat{y}_i}{y_i}$$
+* **Interpretación:** Es el análogo porcentual del `msd()`. Indica el porcentaje promedio de sesgo direccional. Al igual que `mape()`, falla si existen valores $y_i = 0$.
+
+---
+
+### 4. Métricas robustas (pérdidas de Huber) {.unnumbered}
+
+Cuando los datos presentan observaciones atípicas en la variable respuesta, las funciones cuadráticas pueden distorsionar la evaluación del modelo. Las funciones de pérdida de Huber combinan el comportamiento cuadrático para errores pequeños con un crecimiento lineal para errores grandes.
+
+#### Pérdida de Huber (`huber_loss()` / `huber_loss_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$L_{\delta}(y, \hat{y}) = \frac{1}{n} \sum_{i=1}^{n} \ell_{\delta}(y_i - \hat{y}_i), \quad \text{donde} \quad \ell_{\delta}(a) = \begin{cases} \frac{1}{2}a^2 & \text{si } |a| \le \delta \\ \delta\left(|a| - \frac{1}{2}\delta\right) & \text{si } |a| > \delta \end{cases}$$
+* **Interpretación:** El parámetro de umbral `delta` (por defecto `delta = 1`) controla el punto de transición entre la pérdida cuadrática y la lineal.
+
+#### Pérdida Pseudo-Huber (`huber_loss_pseudo()` / `huber_loss_pseudo_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$\tilde{L}_{\delta}(y, \hat{y}) = \frac{1}{n} \sum_{i=1}^{n} \delta^2 \left( \sqrt{1 + \left(\frac{y_i - \hat{y}_i}{\delta}\right)^2} - 1 \right)$$
+* **Interpretación:** Es una aproximación infinitamente diferenciable (suave) de la pérdida de Huber clásica, controlada igualmente por el parámetro `delta = 1`.
+
+---
+
+### 5. Métricas de consistencia, correlación, conteo y ordenamiento {.unnumbered}
+
+Este grupo evalúa qué tan bien las predicciones reproducen la variabilidad, la estructura lineal, la distribución o el orden relativo de los datos observados.
+
+#### Coeficiente de Determinación por Correlación (`rsq()` / `rsq_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $[0, 1]$ | **Óptimo:** $1$
+* **Fórmula:**
+  $$R^2_{\text{corr}} = \frac{\text{Cov}(y, \hat{y})^2}{\text{Var}(y)\,\text{Var}(\hat{y})} = r_{y, \hat{y}}^2$$
+* **Interpretación:** Calcula el cuadrado del coeficiente de correlación lineal de Pearson entre los valores observados y los predichos. Siempre toma valores entre $0$ y $1$. Mide **consistencia lineal**, pero no detecta sesgos aditivos ni multiplicativos (por ejemplo, si $\hat{y}_i = 2y_i + 10$, `rsq()` será igual a $1$ a pesar de que las predicciones sean inexactas). Si $\hat{y}$ es constante, devuelve `NA` con una advertencia.
+
+#### Coeficiente de Determinación Tradicional (`rsq_trad()` / `rsq_trad_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $(-\infty, 1]$ | **Óptimo:** $1$
+* **Fórmula:**
+  $$R^2_{\text{trad}} = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}} = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}$$
+* **Interpretación:** Corresponde a la definición clásica basada en suma de cuadrados vista en regresión lineal. Mientras que en entrenamiento con intercepto coincide con `rsq()`, al evaluar un modelo en un conjunto de prueba (*test*) o sin intercepto, `rsq_trad()` puede arrojar **valores negativos** si el modelo predice peor que usar simplemente la media muestral $\bar{y}$.
+
+#### Coeficiente de Correlación de Concordancia (`ccc()` / `ccc_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $[-1, 1]$ | **Óptimo:** $1$
+* **Fórmula:**
+  $$\rho_c = \frac{2\,\text{Cov}(y, \hat{y})}{\text{Var}(y) + \text{Var}(\hat{y}) + (\bar{y} - \bar{\hat{y}})^2}$$
+* **Interpretación:** Propuesto por Lin (1989), mide qué tanto se ajustan los pares $(y_i, \hat{y}_i)$ a la **recta identidad de $45^\circ$** ($y = \hat{y}$). Combina una medida de precisión (correlación de Pearson) con una de exactitud (penalización por desplazamiento de media y cambio de escala). A diferencia de `rsq()`, si $\hat{y}_i = 2y_i + 10$, el `ccc()` penalizará fuertemente el sesgo.
+
+#### Índice de Idealidad de la Correlación (`iic()` / `iic_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $[-1, 1]$ | **Óptimo:** $1$
+* **Fórmula:**
+  $$\text{IIC} = r_{y, \hat{y}} \cdot \frac{\min(\text{MAE}^-, \text{MAE}^+)}{\max(\text{MAE}^-, \text{MAE}^+)}$$
+  donde $\text{MAE}^-$ y $\text{MAE}^+$ son los errores absolutos medios calculados por separado para los residuales negativos ($y_i - \hat{y}_i < 0$) y positivos ($y_i - \hat{y}_i > 0$).
+* **Interpretación:** Utilizado frecuentemente en modelos QSPR/QSAR (quimioinformática), ajusta el coeficiente de correlación lineal penalizando la asimetría en la distribución de los residuales alrededor de cero. Si los residuales positivos y negativos tienen la misma magnitud promedio, el factor de ajuste es $1$.
+
+#### Razón de Desempeño a Desviación (`rpd()` / `rpd_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $[0, \infty)$ | **Óptimo:** $\infty$
+* **Fórmula:**
+  $$\text{RPD} = \frac{s_y}{\text{RMSE}}$$
+  donde $s_y$ es la desviación estándar muestral de los valores observados $y$.
+* **Interpretación:** Muy empleada en espectroscopía y quimiometría, compara la dispersión natural de los datos con el error de predicción del modelo. Valores de $\text{RPD} > 2$ o $3$ suelen indicar buena capacidad predictiva.
+
+#### Razón de Desempeño a Rango Intercuartílico (`rpiq()` / `rpiq_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $[0, \infty)$ | **Óptimo:** $\infty$
+* **Fórmula:**
+  $$\text{RPIQ} = \frac{\text{IQR}(y)}{\text{RMSE}} = \frac{Q_3(y) - Q_1(y)}{\text{RMSE}}$$
+* **Interpretación:** Es una alternativa robusta al `rpd()` para variables respuesta con distribuciones asimétricas o no normales, sustituyendo la desviación estándar $s_y$ por el rango intercuartílico $\text{IQR}(y)$.
+
+#### Pérdida Logarítmica de Poisson (`poisson_log_loss()` / `poisson_log_loss_vec()`) {.unnumbered}
+* **Dirección:** Minimizar | **Rango:** $[0, \infty)$ | **Óptimo:** $0$
+* **Fórmula:**
+  $$L_{\text{Poisson}} = \frac{1}{n} \sum_{i=1}^{n} \left( \log(y_i!) + \hat{y}_i - y_i \log(\hat{y}_i) \right)$$
+* **Interpretación:** Diseñada específicamente para modelos de regresión de conteos (como la regresión de Poisson o binomial negativa), donde $y_i \in \{0, 1, 2, \dots\}$ es un entero no negativo y $\hat{y}_i > 0$ es la tasa esperada predicha ($\hat{\mu}_i$).
+
+#### Coeficiente de Gini Normalizado (`gini_coef()` / `gini_coef_vec()`) {.unnumbered}
+* **Dirección:** Maximizar | **Rango:** $[-1, 1]$ | **Óptimo:** $1$
+* **Interpretación:** Evalúa la **capacidad de ordenamiento** (*ranking*) de un modelo de regresión mediante la curva de Lorenz, ordenando las observaciones según el valor predicho `estimate` y acumulando el valor real `truth`. Es ampliamente utilizado en modelos actuariales y de tarificación de seguros, donde importa identificar qué pólizas o clientes concentran el mayor riesgo o costo esperado, más allá de la magnitud exacta. Note que intercambiar `truth` y `estimate` altera el resultado.
+
+---
+
+## Tabla resumen de referencia rápida {.unnumbered}
+
+| Función | Nombre | Dirección | Rango | Uso principal |
+|:---|:---|:---|:---|:---|
+| `mse()` | Error cuadrático medio | Minimizar | $[0, \infty)$ | Penaliza errores grandes (escala $Y^2$). |
+| `rmse()` | Raíz del error cuadrático medio | Minimizar | $[0, \infty)$ | Error típico en unidades de $Y$. |
+| `mae()` | Error absoluto medio | Minimizar | $[0, \infty)$ | Error promedio robusto ante atípicos. |
+| `mape()` | Error porcentual absoluto medio | Minimizar | $[0, \infty)$ | Error relativo en porcentaje ($y_i \neq 0$). |
+| `smape()` | MAPE simétrico | Minimizar | $[0, 200]$ | Error porcentual simétrico. |
+| `rmse_relative()` | RMSE relativo | Minimizar | $[0, \infty)$ | RMSE normalizado por el rango de $Y$. |
+| `mase()` | Error absoluto escalado medio | Minimizar | $[0, \infty)$ | Series de tiempo vs. modelo ingenuo. |
+| `msd()` | Desviación media con signo | Cero | $(-\infty, \infty)$ | Sesgo promedio en unidades de $Y$. |
+| `mpe()` | Error porcentual medio | Cero | $(-\infty, \infty)$ | Sesgo promedio en porcentaje. |
+| `huber_loss()` | Pérdida de Huber | Minimizar | $[0, \infty)$ | Compromiso cuadrático/lineal ($\delta$). |
+| `huber_loss_pseudo()` | Pérdida Pseudo-Huber | Minimizar | $[0, \infty)$ | Versión suave de Huber ($\delta$). |
+| `rsq()` | $R^2$ por correlación | Maximizar | $[0, 1]$ | Consistencia lineal ($r^2$). |
+| `rsq_trad()` | $R^2$ tradicional | Maximizar | $(-\infty, 1]$ | Proporción de varianza explicada. |
+| `ccc()` | Correlación de concordancia | Maximizar | $[-1, 1]$ | Acuerdo con la recta $y = \hat{y}$. |
+| `iic()` | Índice de idealidad | Maximizar | $[-1, 1]$ | Correlación penalizada por asimetría. |
+| `rpd()` | Razón desempeño a desviación | Maximizar | $[0, \infty)$ | Dispersión $s_y$ relativa al RMSE. |
+| `rpiq()` | Razón desempeño a IQR | Maximizar | $[0, \infty)$ | Dispersión $\text{IQR}(y)$ relativa al RMSE. |
+| `poisson_log_loss()` | Pérdida logarítmica Poisson | Minimizar | $[0, \infty)$ | Regresión de conteos ($y_i \in \mathbb{Z}_{\ge 0}$). |
+| `gini_coef()` | Coeficiente de Gini normalizado | Maximizar | $[-1, 1]$ | Capacidad de ordenamiento (riesgo/seguros). |
+
+---
+
+## Ejemplos prácticos con R {.unnumbered}
+
+### Ejemplo 1: Uso básico e interfaz vectorial vs. tabla {.unnumbered}
+
+Para ilustrar el funcionamiento básico de `yardstick`, utilizaremos el conjunto de datos `mtcars`, dividiéndolo en un conjunto de entrenamiento (70%) y uno de prueba (30%) para predecir el rendimiento de combustible (`mpg`).
+
+```{r}
+#| label: ejemplo-basico
+
+set.seed(2026)
+n <- nrow(mtcars)
+idx_train <- sample(seq_len(n), size = round(0.7 * n))
+
+datos_train <- mtcars[idx_train, ]
+datos_test  <- mtcars[-idx_train, ]
+
+# Ajustamos un modelo de regresión lineal múltiple en entrenamiento
+mod1 <- lm(mpg ~ wt + hp + cyl, data = datos_train)
+
+# Generamos las predicciones en el conjunto de prueba
+resultados_test <- datos_test |>
+  mutate(pred_mod1 = predict(mod1, newdata = datos_test)) |>
+  select(mpg, pred_mod1)
+
+resultados_test
+```
+
+Podemos calcular métricas individuales usando tanto la interfaz de `data.frame` como la interfaz vectorial (`_vec`):
+
+```{r}
+#| label: ejemplo-individual
+
+# Interfaz de tabla (devuelve un tibble)
+rmse(resultados_test, truth = mpg, estimate = pred_mod1)
+mae(resultados_test, truth = mpg, estimate = pred_mod1)
+ccc(resultados_test, truth = mpg, estimate = pred_mod1)
+
+# Interfaz de vectores (devuelve un escalar numérico)
+rmse_vec(truth = resultados_test$mpg, estimate = resultados_test$pred_mod1)
+```
+
+---
+
+### Ejemplo 2: Diferencia crítica entre `rsq()`, `rsq_trad()` y `ccc()` {.unnumbered}
+
+Uno de los errores más frecuentes al evaluar modelos de regresión es confundir la correlación lineal con la exactitud de las predicciones. Veamos qué ocurre cuando un modelo tiene un sesgo sistemático fuerte (por ejemplo, suma 15 millas por galón a todas las predicciones):
+
+```{r}
+#| label: ejemplo-sesgo
+
+resultados_sesgados <- resultados_test |>
+  mutate(pred_sesgada = pred_mod1 + 15)
+
+# Comparamos rsq, rsq_trad, ccc y msd sobre las predicciones sesgadas
+bind_rows(
+  rsq(resultados_sesgados, truth = mpg, estimate = pred_sesgada),
+  rsq_trad(resultados_sesgados, truth = mpg, estimate = pred_sesgada),
+  ccc(resultados_sesgados, truth = mpg, estimate = pred_sesgada),
+  msd(resultados_sesgados, truth = mpg, estimate = pred_sesgada)
+)
+```
+
+Observe los resultados:
+* `rsq()` permanece idéntico al modelo original (cercano a $0.85$), pues la correlación lineal no cambia al sumar una constante.
+* `rsq_trad()` se vuelve **negativo**, advirtiendo que las predicciones son peores que usar simplemente el promedio muestral de `mpg`.
+* `ccc()` cae drásticamente debido al alejamiento respecto a la recta identidad $y = \hat{y}$.
+* `msd()` captura exactamente el sesgo introducido (cercano a $-15$, indicando sobreestimación).
+
+---
+
+### Ejemplo 3: Combinando métricas con `metrics()` y `metric_set()` {.unnumbered}
+
+En la práctica, rara vez evaluamos un modelo con una sola métrica. `yardstick` ofrece dos herramientas principales para calcular múltiples métricas simultáneamente:
+
+1. `metrics()`: Calcula un conjunto estándar por defecto. Cuando `truth` es numérico, calcula automáticamente `rmse()`, `rsq()` y `mae()`.
+2. `metric_set()`: Permite construir una **función personalizada** que agrupa cualquier combinación de métricas numéricas.
+
+```{r}
+#| label: ejemplo-metric-set
+
+# 1. Conjunto por defecto con metrics()
+metrics(resultados_test, truth = mpg, estimate = pred_mod1)
+
+# 2. Conjunto personalizado con metric_set()
+mis_metricas <- metric_set(rmse, mae, mape, msd, rsq_trad, ccc, rpiq)
+
+# La nueva función se aplica exactamente igual que cualquier métrica individual
+mis_metricas(resultados_test, truth = mpg, estimate = pred_mod1)
+```
+
+---
+
+### Ejemplo 4: Ajuste de hiperparámetros en métricas con `metric_tweak()` {.unnumbered}
+
+Algunas métricas como `huber_loss()`, `huber_loss_pseudo()` o `mase()` poseen argumentos adicionales (como `delta` o `m`). Si deseamos incluirlas dentro de un `metric_set()` con un valor distinto al predeterminado, utilizamos `metric_tweak()`:
+
+```{r}
+#| label: ejemplo-metric-tweak
+
+# Creamos variantes de la pérdida de Huber con delta = 0.5 y delta = 2.5
+huber_05 <- metric_tweak("huber_05", huber_loss, delta = 0.5)
+huber_25 <- metric_tweak("huber_25", huber_loss, delta = 2.5)
+
+metricas_robustas <- metric_set(rmse, mae, huber_loss, huber_05, huber_25)
+metricas_robustas(resultados_test, truth = mpg, estimate = pred_mod1)
+```
+
+---
+
+### Ejemplo 5: Comparación simultánea de múltiples modelos de regresión {.unnumbered}
+
+La verdadera potencia de `yardstick` se manifiesta cuando comparamos varios modelos candidatos de manera ordenada utilizando `tidyr::pivot_longer()` y `dplyr::group_by()`.
+
+Comparemos cuatro especificaciones distintas sobre los datos de prueba:
+* **Modelo 1:** Lineal aditivo (`wt + hp + cyl`).
+* **Modelo 2:** Polinomial de segundo grado en el peso (`poly(wt, 2) + hp`).
+* **Modelo 3:** Con transformación logarítmica en la respuesta (`log(mpg) ~ wt + hp`).
+* **Modelo 4:** Modelo nulo (solo intercepto).
+
+```{r}
+#| label: ejemplo-comparacion-modelos
+
+mod2 <- lm(mpg ~ poly(wt, 2) + hp, data = datos_train)
+mod3 <- lm(log(mpg) ~ wt + hp, data = datos_train)
+mod4 <- lm(mpg ~ 1, data = datos_train)
+
+
+```
+
+Para presentar los resultados en un formato tabular limpio ideal para un reporte o artículo científico, podemos pivotar la salida a formato ancho:
+
+
+
+
+---
+
+### Ejemplo 6: Métricas especializadas (conteos y ordenamiento) {.unnumbered}
+
+Finalmente, veamos cómo aplicar `poisson_log_loss()` para un modelo lineal generalizado de conteos y `gini_coef()` para evaluar capacidad de ordenamiento:
+
+```{r}
+#| label: ejemplo-conteos-gini
+
+# Simulamos datos de conteos (ej. número de fallas o reclamos)
+set.seed(123)
+x <- runif(100, 0, 5)
+y_conteo <- rpois(100, lambda = exp(0.5 + 0.4 * x))
+datos_conteo <- tibble(x = x, conteos = y_conteo)
+
+# Ajustamos un GLM de Poisson
+mod_pois <- glm(conteos ~ x, family = poisson(link = "log"), data = datos_conteo)
+
+datos_conteo <- datos_conteo |>
+  mutate(pred_tasa = predict(mod_pois, type = "response"))
+
+# Evaluamos pérdida logarítmica de Poisson y coeficiente de Gini
+metricas_conteo <- metric_set(poisson_log_loss, gini_coef, rmse, mae)
+metricas_conteo(datos_conteo, truth = conteos, estimate = pred_tasa)
+```
+
+---
+
+## Recomendaciones prácticas para elegir métricas {.unnumbered}
+
+Al evaluar modelos de regresión en proyectos aplicados, tenga en cuenta las siguientes pautas:
+
+1. **Nunca dependa de una sola métrica:** Combine al menos una métrica de **magnitud absoluta** (`rmse()` o `mae()`), una de **consistencia/ajuste relativo** (`rsq_trad()` o `ccc()`) y una de **sesgo** (`msd()`).
+2. **Considere la presencia de valores atípicos:** Si la variable respuesta contiene valores extremos legítimos que no deben dominar la selección del modelo, prefiera `mae()`, `huber_loss()` o `rpiq()` por encima de `rmse()` o `rpd()`.
+3. **Cuidado con las métricas porcentuales (`mape()`, `mpe()`):** Evítelas si la variable respuesta puede tomar valores iguales o muy cercanos a cero (por ejemplo, temperaturas en grados Celsius, anomalías o saldos netos). En esos casos utilice `smape()` o `rmse_relative()`.
+4. **Evalúe siempre fuera de muestra:** El cálculo de estas métricas sobre los datos de entrenamiento tiende a favorecer modelos sobreajustados. Utilice conjuntos de validación, prueba (*test*) o esquemas de remuestreo (*cross-validation*) para tomar decisiones sobre la selección final del modelo.

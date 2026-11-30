@@ -61,7 +61,7 @@ scatterplot3d(x=cantidad, y=distancia, z=tiempo, pch=16, cex.lab=1,
 
 De la figura anterior se ve claramente que a medida que aumenta el número de cajas y la distancia los tiempos tienden a ser mayores.
 
-El mismo diagrama de dispersión anterior se puede crear usando el paquete **plotly**\index{plotly}. El lector puede jugar con el diagrama, puede moverlo, girarlo, acercarse y muchas cosas más, la curiosidad le mostrará las diferentes posibilidades.
+El mismo diagrama de dispersión anterior se puede crear usando el paquete **plotly**\index{plotly}. El lector puede correr el código que sigue para obtener una figura interactiva, puede moverlo, girarlo, acercarse y muchas cosas más, la curiosidad le mostrará las diferentes posibilidades.
 
 ```{r, 3d_refrescos_02, message=FALSE}
 library(plotly)

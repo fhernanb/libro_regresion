@@ -33,6 +33,7 @@ book:
     - 23-behind.qmd
     - 24-pasos.qmd
     - 25-misspecification.qmd
+    - 26-yardstick.qmd
     - references.qmd
 
 bibliography: mis_ref.bib
@@ -42,8 +43,7 @@ format:
     theme:
       - simplex
       - brand
-  pdf:
-    documentclass: scrreprt
+  pdf: default
 
 editor: visual
 
