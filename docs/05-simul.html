@@ -439,12 +439,12 @@ x_i &amp;\sim U(-5, 6) \\
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">gen_dat</span>(<span class="at">n=</span><span class="dv">5</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>datos</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>          y         x
-1 -15.36043  3.151643
-2  29.73776 -4.646043
-3  30.60296 -4.331104
-4  21.89800 -3.416452
-5  30.15615 -3.367338</code></pre>
+<pre><code>           y          x
+1  33.332474 -4.5460986
+2 -19.828378  4.4664187
+3   2.314556 -0.1217008
+4 -23.362827  3.8341341
+5   7.887886  0.1019222</code></pre>
 </div>
 </div>
 <p>Vamos ahora a simular 200 observaciones, a dibujar un diagrama de dispersión y a estimar el vector de parámetros <span class="math inline">\(\boldsymbol{\Theta}=(\beta_0=4, \beta_1=-6, \sigma=4)^\top\)</span>.</p>
@@ -470,7 +470,7 @@ x_i &amp;\sim U(-5, 6) \\
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>theta_hat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           x       sigma 
-   3.855012   -6.067192    3.775078 </code></pre>
+   3.997724   -6.081014    4.288620 </code></pre>
 </div>
 </div>
 <p>De la salida anterior vemos que el vector estimado <span class="math inline">\(\hat{\boldsymbol{\Theta}}\)</span> está muy cerca del vector de parámetros <span class="math inline">\(\boldsymbol{\Theta}\)</span></p>

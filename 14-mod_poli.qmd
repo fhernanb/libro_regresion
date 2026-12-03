@@ -233,7 +233,7 @@ De la figura anterior se observa que el modelo `mod3` coincide con el modelo `mo
 La función `ns` del paquete `splines` se puede utilizar para incluir *natural splines* en un modelo de regresión, la estructura básica de la función se muestra a continuación.
 
 ```{r, eval=FALSE}
-bs(x, df = NULL, knots = NULL, intercept = FALSE,
+ns(x, df = NULL, knots = NULL, intercept = FALSE,
    Boundary.knots = range(x))
 ```
 
