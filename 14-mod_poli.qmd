@@ -303,6 +303,7 @@ library(splines)
 
 mod1 <- lm(tiempo ~ cantidad + distancia, data=softdrink)
 mod2 <- lm(tiempo ~ bs(cantidad) + bs(distancia), data=softdrink)
+mod3 <- lm(tiempo ~ ns(cantidad) + ns(distancia), data=softdrink)
 ```
 
 Para obtener los valores del MSE con ambos modelos hacemos lo siguiente:
@@ -311,13 +312,15 @@ Para obtener los valores del MSE con ambos modelos hacemos lo siguiente:
 y_true <- softdrink$tiempo
 y_hat1 <- predict(mod1, newdata=softdrink)
 y_hat2 <- predict(mod2, newdata=softdrink)
+y_hat3 <- predict(mod3, newdata=softdrink)
 
 mse1 <- mean((y_true - y_hat1)^2)
 mse2 <- mean((y_true - y_hat2)^2)
-cbind(mse1, mse2)
+mse3 <- mean((y_true - y_hat3)^2)
+cbind(mse1, mse2, mse3)
 ```
 
-De la salida anterior vemos que el MSE del modelo `mod2` que tiene splines cúbicos es menor (no necesariamente mejor) que el modelo `mod1`.
+De la salida anterior vemos que el MSE del modelo `mod2` que tiene splines cúbicos es menor (no necesariamente mejor) que el modelo `mod1` y `mod3`.
 
 ```{block2, type='rmdnote'}
 El MSE en este ejemplo se pudo haber obtenido usando directamente los residuales.
