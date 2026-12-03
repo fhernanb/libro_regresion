@@ -229,6 +229,54 @@ abline(v=c(6.5, 13), lty='dotted', col="tomato") # adding cutpoints
 
 De la figura anterior se observa que el modelo `mod3` coincide con el modelo `mod2`. 
 
+## Función `ns` {-}
+La función `ns` del paquete `splines` se puede utilizar para incluir *natural splines* en un modelo de regresión, la estructura básica de la función se muestra a continuación.
+
+```{r, eval=FALSE}
+bs(x, df = NULL, knots = NULL, intercept = FALSE,
+   Boundary.knots = range(x))
+```
+
+Los argumentos básicos de la función son:
+
+- `x`: the predictor variable. Missing values are allowed.
+- `df`: degrees of freedom.
+- `knots`: breakpoints that define the spline..
+- `intercept`: if TRUE, an intercept is included in the basis; default is FALSE..
+
+### Ejemplo {-}
+En este ejemplo vamos a retomar el ejemplo 7.2 del libro de @mpv06 y que fue explicado anteriormente. El objetivo es repetir el modelo `mod2` pero con la ayuda de la función `ns`, a ese nuevo modelo lo vamos a llamar `mod4`. El código necesario se muestra a continuación.
+
+```{r, message=FALSE}
+require(splines)
+mod4 <- lm(drop ~ ns(time, knots=c(6.5, 13)), data=datos)
+```
+
+Para comparar el spline natural con los anteriores modelos, vamos a crear una nueva figura agregando el spline natural en color verde. El código para hacer esto se muestra a continuación.
+
+```{r poly07, fig.height=4, fig.width=5, fig.align='center'}
+plot(datos, ylab="Voltage drop", xlab="Time (seconds)", pch=19, ylim=c(0,15))
+lines(time[i], fitted(mod1)[i], col='red', lwd=3)
+lines(time[i], fitted(mod2)[i], col='blue', lwd=6)
+lines(time[i], fitted(mod3)[i], col='orange', lwd=1)
+lines(time[i], fitted(mod4)[i], col='aquamarine', lwd=3)
+legend("bottomright", lwd=c(3, 6, 2), col=c('red', 'blue', 
+                                            'orange', 'aquamarine'),
+       legend=c("Cubic polynomial model", 
+                "Cubic spline manually",
+                "Using bs()", "Using ns()"), 
+       bty="n")
+abline(v=c(6.5, 13), lty='dotted', col="tomato") # adding cutpoints
+```
+
+De la figura anterior se observa que el spline natural termina en línea recta a diferencia del spline cúbico.
+
+::: {.callout-note}
+- Usa `bs()` cuando necesites capturar curvaturas pronunciadas cerca de los extremos de tus datos y tengas suficientes observaciones allí.
+
+- Usa `ns()` como opción por defecto en regresión para evitar comportamientos erráticos o explosivos en los bordes (extrapolación mucho más estable), además de gastar menos grados de libertad para un mismo número de nodos.
+:::
+
 ### Ejemplo {-}
 Como ilustración vamos a usar los datos del ejemplo 3.1 del libro de @mpv06. En el ejemplo 3.1 los autores ajustaron un modelo de regresión lineal múltiple para explicar el __Tiempo__ necesario para que un trabajador haga el mantenimiento y surta una máquina dispensadora de refrescos en función de las variables __Número de Cajas__ y __Distancia__. 
 
